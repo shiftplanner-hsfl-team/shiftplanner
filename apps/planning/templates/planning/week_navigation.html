@@ -1,0 +1,13 @@
+<nav class="week-navigation" aria-label="Wochen wechseln">
+  {% if previous_week %}
+    <a class="button secondary" href="?month={{ month_value }}&amp;week={{ previous_week }}" aria-label="Vorherige Woche">←</a>
+  {% else %}
+    <span class="button secondary" aria-disabled="true" aria-label="Vorherige Woche">←</span>
+  {% endif %}
+  <a class="button secondary" href="{{ request.path }}">Aktuelle Woche</a>
+  {% if next_week %}
+    <a class="button secondary" href="?month={{ month_value }}&amp;week={{ next_week }}" aria-label="Nächste Woche">→</a>
+  {% else %}
+    <span class="button secondary" aria-disabled="true" aria-label="Nächste Woche">→</span>
+  {% endif %}
+</nav>

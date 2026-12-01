@@ -117,12 +117,14 @@ class WorkflowTests(TestCase):
         other = Slot.objects.filter(month=self.month, date=date(2026, 11, 30)).first()
         old = Availability.objects.get(employee=self.lea, slot=other).priority
         self.client.post(
-            '/meine-verfuegbarkeiten/', {f'priority_{self.slot.pk}': '1', 'action': 'draft'}
+            '/meine-verfuegbarkeiten/?month=2026-11',
+            {f'priority_{self.slot.pk}': '1', 'action': 'draft'},
         )
         self.assertFalse(Submission.objects.get(employee=self.lea, month=self.month).submitted)
         self.assertEqual(Availability.objects.get(employee=self.lea, slot=other).priority, old)
         self.client.post(
-            '/meine-verfuegbarkeiten/', {f'priority_{self.slot.pk}': '2', 'action': 'submit'}
+            '/meine-verfuegbarkeiten/?month=2026-11',
+            {f'priority_{self.slot.pk}': '2', 'action': 'submit'},
         )
         self.assertTrue(Submission.objects.get(employee=self.lea, month=self.month).submitted)
         self.assertEqual(Availability.objects.get(employee=self.lea, slot=self.slot).priority, 2)
@@ -132,7 +134,7 @@ class WorkflowTests(TestCase):
         second = Slot.objects.exclude(pk=self.slot.pk).first()
         before = list(Availability.objects.filter(employee=self.lea).values_list('pk', 'priority'))
         response = self.client.post(
-            '/meine-verfuegbarkeiten/',
+            '/meine-verfuegbarkeiten/?month=2026-11',
             {f'priority_{self.slot.pk}': '1', f'priority_{second.pk}': '9'},
         )
         self.assertEqual(response.status_code, 400)
@@ -145,14 +147,17 @@ class WorkflowTests(TestCase):
         self.login()
         q = Qualification.objects.first()
         self.client.post(
-            '/bedarf/', {f'total_{self.slot.pk}': '1', f'need_{self.slot.pk}_{q.pk}': '2'}
+            '/bedarf/?month=2026-11',
+            {f'total_{self.slot.pk}': '1', f'need_{self.slot.pk}_{q.pk}': '2'},
         )
         self.slot.refresh_from_db()
         self.assertEqual(self.slot.total, 3)
 
     def test_copy_week_applies_matching_weekdays(self):
         self.login()
-        self.client.post('/bedarf/', {f'total_{self.slot.pk}': '2', 'action': 'copy_month'})
+        self.client.post(
+            '/bedarf/?month=2026-11', {f'total_{self.slot.pk}': '2', 'action': 'copy_month'}
+        )
         totals = Slot.objects.filter(template=self.slot.template, date__week_day=2).values_list(
             'total', flat=True
         )
@@ -160,7 +165,7 @@ class WorkflowTests(TestCase):
 
     def test_missing_submissions_block_generation(self):
         self.login()
-        self.client.post('/plan/erzeugen/')
+        self.client.post('/plan/erzeugen/?month=2026-11')
         self.assertFalse(Plan.objects.exists())
 
     def test_open_submissions_can_be_confirmed_before_deadline(self):
@@ -169,7 +174,10 @@ class WorkflowTests(TestCase):
         self.assertContains(response, '2 Abgaben noch offen')
         self.assertContains(response, 'Ich habe die offenen Abgaben geprüft')
         self.assertEqual(
-            self.client.post('/plan/erzeugen/', {'confirm_incomplete': 'yes'}).status_code, 302
+            self.client.post(
+                '/plan/erzeugen/?month=2026-11', {'confirm_incomplete': 'yes'}
+            ).status_code,
+            302,
         )
         self.assertTrue(Plan.objects.exists())
         self.assertFalse(
@@ -181,7 +189,7 @@ class WorkflowTests(TestCase):
     def test_confirmation_never_bypasses_missing_demand(self):
         self.login()
         Month.objects.filter(pk=self.month.pk).update(demand_saved=False)
-        self.client.post('/plan/erzeugen/', {'confirm_incomplete': 'yes'})
+        self.client.post('/plan/erzeugen/?month=2026-11', {'confirm_incomplete': 'yes'})
         self.assertFalse(Plan.objects.exists())
 
     def test_generating_without_confirmation_preserves_existing_plan(self):
@@ -190,37 +198,52 @@ class WorkflowTests(TestCase):
         before = list(plan.assignments.values_list('pk', 'employee_id'))
         Submission.objects.filter(employee=self.ben, month=self.month).update(submitted=False)
         self.login()
-        self.client.post('/plan/erzeugen/')
+        self.client.post('/plan/erzeugen/?month=2026-11')
         self.assertEqual(before, list(plan.assignments.values_list('pk', 'employee_id')))
 
     def test_full_workflow_plan_is_persisted_deterministic_and_read_only(self):
         self.complete()
         self.login()
-        response = self.client.post('/plan/erzeugen/')
+        response = self.client.post('/plan/erzeugen/?month=2026-11')
         self.assertEqual(response.status_code, 302)
         first = list(
             Assignment.objects.values_list('slot_id', 'position', 'employee_id', 'priority')
         )
         self.assertEqual(len(first), sum(Slot.objects.values_list('total', flat=True)))
         self.assertTrue(Assignment.objects.filter(employee__isnull=True).exists())
-        self.client.post('/plan/erzeugen/')
+        self.client.post('/plan/erzeugen/?month=2026-11')
         self.assertEqual(
             first,
             list(Assignment.objects.values_list('slot_id', 'position', 'employee_id', 'priority')),
         )
-        self.assertContains(self.client.get('/plan/'), 'Bearbeitbar')
-        self.assertContains(self.client.get('/plan/unbesetzt/'), 'Unbesetzt')
+        self.assertContains(self.client.get('/plan/?month=2026-11'), 'Bearbeitbar')
+        self.assertContains(self.client.get('/plan/unbesetzt/?month=2026-11'), 'Unbesetzt')
         count = Assignment.objects.count()
-        self.client.post('/plan/', {'employee_id': self.lea.pk})
+        self.client.post('/plan/?month=2026-11', {'employee_id': self.lea.pk})
         self.assertEqual(Assignment.objects.count(), count)
 
     def test_changed_inputs_mark_snapshot_stale(self):
         self.complete()
         generate_plan(self.month)
         self.login()
-        self.client.post('/bedarf/', {f'total_{self.slot.pk}': '2'})
-        self.assertContains(self.client.get('/plan/'), 'Eingaben wurden geändert')
+        self.client.post('/bedarf/?month=2026-11', {f'total_{self.slot.pk}': '2'})
+        self.assertContains(self.client.get('/plan/?month=2026-11'), 'Eingaben wurden geändert')
         self.assertTrue(Assignment.objects.exists())
+
+    @override_settings(SHIFTPLANNER_TODAY='2027-01-01')
+    def test_current_month_and_week_navigation_at_year_boundary(self):
+        self.login()
+        response = self.client.get('/bedarf/')
+        self.assertEqual(response.context['month_value'], '2027-01')
+        self.assertEqual(response.context['week'], 53)
+        self.assertContains(response, '>Demo</span>')
+        self.assertIsNone(response.context['previous_week'])
+        self.assertContains(response, 'href="?month=2027-01&amp;week=1"')
+        following = self.client.get('/bedarf/?month=2027-01&week=1')
+        self.assertEqual(following.context['week'], 1)
+        self.assertContains(following, 'href="?month=2027-01&amp;week=53"')
+        last = self.client.get('/bedarf/?month=2027-01&week=4')
+        self.assertIsNone(last.context['next_week'])
 
     def test_bad_month_and_week_are_handled(self):
         self.login()
@@ -382,13 +405,13 @@ class DeadlineTests(TestCase):
     def test_ak1_open_period_with_deadline_visible_for_employees(self):
         Month.objects.filter(pk=self.month.pk).update(deadline=None)
         self.login('lea.meyer')
-        self.assertContains(self.client.get('/'), 'noch nicht geöffnet')
+        self.assertContains(self.client.get('/?month=2026-11'), 'noch nicht geöffnet')
         self.login()
         self.client.post('/zeitraum/', {'month': '2026-11', 'deadline': '2026-10-25'})
         self.month.refresh_from_db()
         self.assertEqual(self.month.deadline, date(2026, 10, 25))
         self.login('lea.meyer')
-        self.assertContains(self.client.get('/'), 'bis zum 25.10.2026')
+        self.assertContains(self.client.get('/?month=2026-11'), 'bis zum 25.10.2026')
 
     def test_ak2_deadline_after_period_start_is_rejected(self):
         self.login()
