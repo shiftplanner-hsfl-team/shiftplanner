@@ -297,7 +297,7 @@ class Req05PeriodTests(AcceptanceBase):
         dann ist der Zeitraum „offen“ und für Mitarbeitende sichtbar."""
         Month.objects.filter(pk=self.month.pk).update(deadline=None)
         self.planner().post('/zeitraum/', {'month': '2026-11', 'deadline': '2026-10-27'})
-        self.assertContains(self.as_user('lea.meyer').get('/'), 'bis zum 27.10.2026')
+        self.assertContains(self.as_user('lea.meyer').get('/?month=2026-11'), 'bis zum 27.10.2026')
 
     def test_tc_a_05_2_deadline_after_period_start_shows_error(self):
         """REQ-05 AK 2: Gegeben eine Frist nach dem Beginn des Zeitraums, wenn der Chef

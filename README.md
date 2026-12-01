@@ -47,6 +47,9 @@ Demo-Zugänge **`ShiftDemo2026!`**. Nur lokal mit diesen Konten arbeiten.
 | Noch offene Abgabe | `ben.fischer@example.com` |
 | Noch offene Abgabe | `eva.koch@example.com` |
 
+Die Übersicht startet im aktuellen Monat und in der aktuellen Kalenderwoche. Für den
+Demoablauf nach jeder Anmeldung **November 2026** wählen und auf **Anzeigen** klicken.
+
 1. Als Nora anmelden. Bedarf, Vorlagen und Qualifikationen prüfen. Unter **Mix**
    kann je Slot die Anzahl pro Qualifikation eingestellt werden. Der Mix darf
    die Gesamtzahl nicht übersteigen. Restliche Positionen haben keine Vorgabe.
