@@ -119,13 +119,17 @@ class BrowserTests(StaticLiveServerTestCase):
         for width in (1440, 360):
             self.page.set_viewport_size({'width': width, 'height': 900})
             expect(week).to_have_value('43')
-            for control in ('Anzeigen', 'Vorherige Woche', 'Nächste Woche'):
+            for control in ('Anzeigen', 'Vorherige Woche', 'Aktuelle Woche', 'Nächste Woche'):
                 role = 'button' if control == 'Anzeigen' else 'link'
                 button = self.page.get_by_role(role, name=control, exact=True)
                 self.assertEqual(week.bounding_box()['height'], button.bounding_box()['height'])
             self.page.get_by_role('link', name='Nächste Woche').click()
             expect(week).to_have_value('44')
             self.page.get_by_role('link', name='Vorherige Woche').click()
+            self.page.goto(self.live_server_url + '/bedarf/?month=2026-11&week=46')
+            self.page.get_by_role('link', name='Aktuelle Woche', exact=True).click()
+            expect(self.page.get_by_label('Planungsmonat')).to_have_value('2026-10')
+            expect(week).to_have_value('43')
             self.assert_no_overflow()
 
     def test_planner_demand_template_and_qualification(self):

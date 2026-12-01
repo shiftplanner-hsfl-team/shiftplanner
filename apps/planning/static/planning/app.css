@@ -57,7 +57,7 @@
 
 /* Wochen-Stundenplan für freigegebene Schichten. */
 .week-field,.timetable-week-select{display:grid;gap:7px;font-size:12px}
-.timetable-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.timetable-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
 .published-schedule .timetable-heading h2{margin-bottom:2px}.timetable-heading p{font-size:13px}
 .week-navigation{display:flex;gap:8px}.week-navigation .button{padding:8px 14px;min-width:40px}.week-navigation [aria-disabled]{opacity:.35;cursor:default}
 .timetable-key{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.timetable-key i{width:9px;height:9px;border-radius:50%;background:var(--green)}
