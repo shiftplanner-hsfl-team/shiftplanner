@@ -16,7 +16,7 @@ Die Teststufen folgen der Testpyramide (Cohn 2009): viele schnelle Unit-Tests an
 
 | Stufe | Kürzel | Was wird geprüft? | Testbasis | Umsetzung | Ort im Repository |
 |---|---|---|---|---|---|
-| Unit-Test | TC-U | Einzelne Funktionen ohne Datenbank und ohne HTTP: ArbZG-Regeln, Feiertagsberechnung, Überschneidungsprüfung, Zuordnungsalgorithmus | Detailentwurf, Docstrings, RB-01/RB-03 | `django.test.SimpleTestCase` | `tests/unit/` |
+| Unit-Test | TC-U | Eine einzelne Funktion oder Methode ohne Datenbank und ohne HTTP: ArbZG-Regeln, Feiertage, Überschneidung, Zuordnungsalgorithmus, Formularprüfungen, Hilfsfunktionen der Views, Wochen-Stundenplan, Korrektur und Auffüllen. Fragt eine Methode nebenbei die Datenbank ab, ersetzt ein Testdouble (`unittest.mock`) diese Abfrage | Detailentwurf, Docstrings, RB-01/RB-03 | `django.test.SimpleTestCase` | `tests/unit/` |
 | Komponententest | TC-K | Die App `planning` als Komponente: Views, Formulare, Services und Modelle zusammen gegen eine Testdatenbank, angesprochen über den Django-Testclient | Anforderungen, Architektur, Sequenzdiagramm | `django.test.TestCase` | `apps/planning/tests.py` |
 | Akzeptanztest (automatisiert) | TC-A | Je ein Testfall pro Akzeptanzkriterium der User Stories im Format Gegeben/Wenn/Dann | User Stories und Use Cases UC-01 bis UC-05 | `django.test.TestCase`, Gegeben/Wenn/Dann im Docstring | `tests/acceptance/` |
 | Oberflächentest (Ende-zu-Ende) | TC-UI | Vollständige Abläufe im echten Browser, inkl. 360-px-Ansicht und Tastaturbedienung | UC-01 bis UC-05, QR-02, QR-03, QR-07 | Playwright mit Chromium gegen `StaticLiveServerTestCase` | `tests/ui/` |
@@ -25,6 +25,8 @@ Die Teststufen folgen der Testpyramide (Cohn 2009): viele schnelle Unit-Tests an
 Nichtfunktionale Anforderungen werden auf der Stufe geprüft, auf der sie sich am genauesten messen lassen: QR-01 (Laufzeit der Planerzeugung) als Komponententest mit Zeitmessung, QR-02 (360 px) und QR-07 als Oberflächentest, QR-03 (HTTP 403) als Komponenten- und Oberflächentest, QR-04 durch Inspektion des Datenmodells und QR-05/QR-06 (Bearbeitungszeiten) in den Tests mit Nutzenden.
 
 Die bestehenden 85 Tests in `apps/planning/tests.py` bleiben als Komponententests erhalten; ihre Zuordnung zu Stufe, Anforderung und Orakel erfolgt im Testfallkatalog. Neu hinzu kommen reine Unit-Tests für `rules.py` und die Zuordnungsfunktionen in `services.py`, die bisher nur indirekt über die Datenbank geprüft werden, sowie ein eigener Ordner mit Akzeptanztests, der die Akzeptanzkriterien eins zu eins abbildet.
+
+**Ergänzung P6 (03.12.2026):** Prof. Petersen hat in P5 angemerkt, dass die Unit-Ebene als Basis der Pyramide zahlenmäßig die größte sein muss und dass Tests einzelner Methoden dort hingehören. Deshalb hat seitdem jede öffentliche Methode, die ohne Datenbank sinnvoll prüfbar ist, mindestens einen eigenen Unit-Test (TC-U-21 bis TC-U-125, `testfaelle.md` Abschnitt 1.3). Methoden, deren eigentliche Aufgabe der Datenbankzugriff ist, bleiben auf der Komponentenebene. Stand: 125 Unit-, 114 Komponenten-, 43 Akzeptanz- und 11 Oberflächentests. In CI laufen die Unit-Tests zusätzlich als eigener Schritt, damit ihre Anzahl im Protokoll direkt sichtbar ist.
 
 ## 3 Testentwurfsverfahren
 

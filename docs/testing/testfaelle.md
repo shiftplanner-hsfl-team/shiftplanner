@@ -1,10 +1,10 @@
 # Testfallkatalog ShiftPlanner
 
-Verantwortlich: Anil Duth (Qualitätssicherung); ab 23.11.2026 vertretungsweise Muhammed Asif Shahul Hameed · Stand: 23.11.2026 · Version 1.2 (ergänzt um PR #45, #46 und #66) · Grundlage: `testkonzept.md`
+Verantwortlich: Anil Duth (Qualitätssicherung); ab 23.11.2026 vertretungsweise Muhammed Asif Shahul Hameed · Stand: 03.12.2026 · Version 1.3 (Unit-Tests TC-U-21 bis TC-U-125 nach Feedback P5) · Grundlage: `testkonzept.md`
 
 Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick in den Code verstehen und wiederholen können: geprüfte Anforderung, Eingabe, erwartetes Ergebnis (Testorakel) und das Verfahren, mit dem er abgeleitet wurde. Die Vorbedingungen und Testdaten sind je Gruppe einmal angegeben, weil alle Testfälle einer Gruppe denselben Ausgangszustand verwenden. Die Ergebnisse der einzelnen Läufe (bestanden/fehlgeschlagen, Datum, CI-Lauf) stehen nicht hier, sondern im jeweiligen Testbericht (`teststand_*.md`), der über die Testfall-ID auf diesen Katalog verweist.
 
-**Aufbau der IDs:** `TC-U` Unit-Test · `TC-K` Komponententest · `TC-A` automatisierter Akzeptanztest · `TC-UI` Oberflächentest im Browser · `TC-M` manueller Akzeptanztest mit Nutzenden. Die Testfälle TC-U-07 bis TC-U-20 und alle TC-A wurden für P5 ergänzt; die Tests mit Nutzenden (TC-M) laufen ab P5 und vollständig zu P6.
+**Aufbau der IDs:** `TC-U` Unit-Test · `TC-K` Komponententest · `TC-A` automatisierter Akzeptanztest · `TC-UI` Oberflächentest im Browser · `TC-M` manueller Akzeptanztest mit Nutzenden. Die Testfälle TC-U-07 bis TC-U-20 und alle TC-A wurden für P5 ergänzt, TC-U-21 bis TC-U-125 nach dem Feedback zu P5 (zu wenige Unit-Tests) für P6; die Tests mit Nutzenden (TC-M) laufen ab P5 und vollständig zu P6.
 
 **Abkürzungen der Verfahren:** ÄK = Äquivalenzklassen · GW = Grenzwertanalyse · ET = Entscheidungstabelle · ZB = zustandsbasiert · AB = Ablauf/Anwendungsfall · NF = nichtfunktionale Messung · SI = Sicherheit/Zugriffsschutz
 
@@ -14,12 +14,14 @@ Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick 
 
 | Stufe | Automatisiert | Geplant bis P6 | Ort |
 |---|---|---|---|
-| Unit (TC-U) | 20 | – | `apps/planning/tests.py` (6), `tests/unit/` (14) |
-| Komponente (TC-K) | 113 | – | `apps/planning/tests.py` (99), `apps/planning/test_companies.py` (14) |
+| Unit (TC-U) | 125 | – | `apps/planning/tests.py` (6), `tests/unit/` (119) |
+| Komponente (TC-K) | 114 | – | `apps/planning/tests.py` (100), `apps/planning/test_companies.py` (14) |
 | Akzeptanz automatisiert (TC-A) | 43 | – | `tests/acceptance/test_akzeptanz.py` (alle bestanden) |
-| Oberfläche (TC-UI) | 10 | – | `tests/ui/test_browser.py` |
-| Akzeptanz mit Nutzenden (TC-M) | – | 5 Aufgaben × 4 Personen | `docs/testing/nutzertests/` |
-| **Summe automatisiert** | **186** | | |
+| Oberfläche (TC-UI) | 11 | – | `tests/ui/test_browser.py` |
+| Akzeptanz mit Nutzenden (TC-M) | – | 5 Aufgaben × 6 Personen | `docs/testing/nutzertests/` |
+| **Summe automatisiert** | **293** | | |
+
+Seit P6 ist die Unit-Ebene die zahlenmäßig größte Teststufe (Testpyramide, `testkonzept.md` Abschnitt 2): 125 Unit-Tests gegenüber 114 Komponenten-, 43 Akzeptanz- und 11 Oberflächentests.
 
 ## Rückverfolgbarkeit Anforderung → Testfälle
 
@@ -49,6 +51,8 @@ Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick 
 | RB-03 Feiertage SH | TC-U-05, TC-U-14, TC-U-15, TC-U-20, TC-K-42 |
 
 ---
+
+Die Unit-Tests TC-U-21 bis TC-U-125 sind in Abschnitt 1.3 je Testfall ihrer Anforderung bzw. Rahmenbedingung zugeordnet und hier nicht einzeln aufgeführt.
 
 ## 1 Unit-Tests (TC-U)
 
@@ -83,6 +87,118 @@ Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick 
 | TC-U-18 | Zuordnung ist deterministisch | REQ-08 | gleiche Eingabe zweimal; Prioritäten in anderer Dict-Reihenfolge | identisches Ergebnis | ÄK |
 | TC-U-19 | Zuordnung: Priorität 1 vor 3 bei Konkurrenz | REQ-08 | 1 Position, Kandidat A Prio 3, B Prio 1 | B wird zugeordnet | ET |
 | TC-U-20 | Feiertagsname für Nicht-Feiertag und 1. Januar | RB-03 | 1.1.2027, 2.1.2027 | „Neujahr“ bzw. leer | ÄK |
+
+### 1.3 Ergänzt für P6: Tests einzelner Methoden (`tests/unit/`, Methodenname `test_tc_u_<NN>_…`)
+
+Nach dem Feedback zu P5 hat jede öffentliche Methode aus `rules.py`, `services.py`, `autofill.py`, `corrections.py`, `publications.py`, `forms.py`, den Hilfsfunktionen in `views.py` und dem Template-Filter mindestens einen eigenen Unit-Test, soweit sie ohne Datenbank sinnvoll prüfbar ist. Methoden, deren Aufgabe gerade das Lesen und Schreiben der Datenbank ist (z. B. `generate_plan`, `save_demand`, `publish_plan`), bleiben auf der Komponentenebene. Eingaben und erwartete Ergebnisse stehen als `assert` im Testcode; die Spalte „Testfall“ entspricht dem Docstring der Testmethode. Monate, Positionen und Urlaube werden als einfache Objekte übergeben. Wo eine Methode nebenbei die Datenbank abfragt (`clean_email`, `clean_name`, `correction_messages`, `correction_state`, `is_planner`), ersetzt ein Testdouble (`unittest.mock`) diese Abfrage, damit nur die Logik der Methode geprüft wird. Das Datum „heute“ wird über `SHIFTPLANNER_TODAY` festgelegt.
+
+| ID | Testfall | Anf. | Verf. | Umsetzung (`tests/unit/` · Klasse) |
+|---|---|---|---|---|
+| TC-U-21 | Beginn und Ende werden mit dem Datum zu datetime verbunden. | RB-01 | ÄK | `test_rules_helpers.py` · `ShiftPropertyTests` |
+| TC-U-22 | Dauer in Minuten, auch bei angebrochenen Stunden. | RB-01 | ÄK | `test_rules_helpers.py` · `ShiftPropertyTests` |
+| TC-U-23 | Bis einschließlich 6 h zählt die volle Dauer. | RB-01 | GW | `test_rules_helpers.py` · `WorkingHoursTests` |
+| TC-U-24 | 8-h-Schicht ergibt 7,5 h Arbeitszeit (§ 4 ArbZG). | RB-01 | ÄK | `test_rules_helpers.py` · `WorkingHoursTests` |
+| TC-U-25 | 10-h-Schicht ergibt 9,25 h Arbeitszeit (§ 4 ArbZG). | RB-01 | ÄK | `test_rules_helpers.py` · `WorkingHoursTests` |
+| TC-U-26 | Ganze Zahlen ohne Nachkommastellen, sonst Komma statt Punkt. | RB-01 | ÄK | `test_rules_helpers.py` · `WorkingHoursTests` |
+| TC-U-27 | Zulässige Schicht ergibt leere Liste und is_allowed True. | RB-01 | ÄK | `test_rules_helpers.py` · `ViolationTests` |
+| TC-U-28 | Tagesgrenze überschritten – Meldung nennt Stunden und § 3. | RB-01 | ET | `test_rules_helpers.py` · `ViolationTests` |
+| TC-U-29 | Tagesgrenze und Ruhezeit verletzt – zwei Meldungen, § 3 vor § 5. | RB-01 | ET | `test_rules_helpers.py` · `ViolationTests` |
+| TC-U-30 | Spätschicht bis 22 Uhr, Folgetag ab 8 Uhr – nur 10 h Ruhezeit. | RB-01 | ET | `test_rules_helpers.py` · `ViolationTests` |
+| TC-U-31 | 5 × 10-h-Schichten plus Samstag 4 h ergeben 50,25 h in KW 45. | RB-01 | ET | `test_rules_helpers.py` · `ViolationTests` |
+| TC-U-32 | Eine 11-h-Schicht allein überschreitet 10 h Arbeitszeit. | RB-01 | GW | `test_rules_helpers.py` · `ViolationTests` |
+| TC-U-33 | Genau zehn Feiertage, inklusive Reformationstag (SH seit 2018). | RB-03 | ÄK | `test_rules_helpers.py` · `HolidayTests` |
+| TC-U-34 | Ostern 2026 am 5.4. – davon abhängige Feiertage. | RB-03 | ÄK | `test_rules_helpers.py` · `HolidayTests` |
+| TC-U-35 | Heilige Drei Könige, Fronleichnam, Buß- und Bettag gelten nicht in SH. | RB-03 | ÄK | `test_rules_helpers.py` · `HolidayTests` |
+| TC-U-36 | Frühester (22.3.2285) und spätester (25.4.2038) Ostertermin. | RB-03 | GW | `test_rules_helpers.py` · `HolidayTests` |
+| TC-U-37 | Template-Filter liefert Namen, leeren Text oder '' bei fehlendem Datum. | RB-03 | ÄK | `test_rules_helpers.py` · `HolidayTests` |
+| TC-U-38 | Deutscher Monatsname mit Jahr, unabhängig vom Tag im Monat. | REQ-04, REQ-05 | ÄK | `test_services_helpers.py` · `MonthHelperTests` |
+| TC-U-39 | Februar 2026 hat 28 Tage. | REQ-04, REQ-05 | GW | `test_services_helpers.py` · `MonthHelperTests` |
+| TC-U-40 | Februar 2028 (Schaltjahr) hat 29 Tage. | REQ-04, REQ-05 | GW | `test_services_helpers.py` · `MonthHelperTests` |
+| TC-U-41 | Dezember 2026 – 31 aufeinanderfolgende Tage. | REQ-04, REQ-05 | ÄK | `test_services_helpers.py` · `MonthHelperTests` |
+| TC-U-42 | Ist SHIFTPLANNER_TODAY gesetzt, liefert today() dieses Datum. | REQ-05 | ÄK | `test_services_helpers.py` · `PeriodStatusTests` |
+| TC-U-43 | Ohne Frist ist der Zeitraum nicht geöffnet, Eingabe gesperrt. | REQ-05 | ÄK | `test_services_helpers.py` · `PeriodStatusTests` |
+| TC-U-44 | Am Fristtag selbst ist die Eingabe noch offen. | REQ-05 AK 3 | GW | `test_services_helpers.py` · `PeriodStatusTests` |
+| TC-U-45 | Einen Tag nach der Frist ist die Eingabe gesperrt. | REQ-05 AK 3 | GW | `test_services_helpers.py` · `PeriodStatusTests` |
+| TC-U-46 | Vorlauf positiv vor, negativ nach Monatsbeginn. | REQ-15 AK 1 | GW | `test_services_helpers.py` · `PeriodStatusTests` |
+| TC-U-47 | Überschneidung ist symmetrisch; eingeschlossene Schicht zählt. | REQ-08 | ÄK | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-48 | Gleiche Uhrzeit an verschiedenen Tagen überschneidet sich nicht. | REQ-08 | ÄK | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-49 | Urlaub am ersten, letzten und einzigen Tag schließt aus. | REQ-14 | GW | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-50 | Urlaub bis zum Vortag oder ab dem Folgetag stört nicht. | REQ-14 | GW | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-51 | Bereits zugewiesene überlappende Schicht schließt aus. | REQ-08 | ÄK | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-52 | Angrenzende Schicht, aber über 10 h am Tag – ausgeschlossen. | RB-01 | ÄK | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-53 | Ohne Urlaub, Überschneidung und Regelverstoß ist die Person geeignet. | REQ-08 | ÄK | `test_services_helpers.py` · `OverlapAndEligibilityTests` |
+| TC-U-54 | Quelle → Person → Position → Senke mit Kosten je Priorität. | REQ-08 | ÄK | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-55 | Zu jeder Kante gibt es eine Rückkante mit Kapazität 0 und −Kosten. | REQ-08 | ÄK | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-56 | Ein verlorenes P1 wiegt schwerer als 30 Wechsel P2 → P3. | REQ-08 | GW | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-57 | Ohne Kandidaten ist die Senke nicht erreichbar. | REQ-08 | ÄK | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-58 | Der günstigste Pfad führt über die Person mit Priorität 1. | REQ-08 | ÄK | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-59 | relax_edges meldet Verbesserungen, danach keine mehr. | REQ-08 | ÄK | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-60 | Nach einer Flusseinheit ist die einzige Position belegt. | REQ-08 | ÄK | `test_services_helpers.py` · `FlowNetworkTests` |
+| TC-U-61 | Nur Person 2 hat „Kasse“ – sie besetzt die Kasse. | REQ-09 | ÄK | `test_services_helpers.py` · `MatchPositionTests` |
+| TC-U-62 | Lieber beide Positionen besetzen als nur eine mit P1. | REQ-08 | ET | `test_services_helpers.py` · `MatchPositionTests` |
+| TC-U-63 | Bei einer Position gewinnt Priorität 2 gegen 3. | REQ-08 | ET | `test_services_helpers.py` · `MatchPositionTests` |
+| TC-U-64 | Ohne Positionen bleibt das Ergebnis leer. | REQ-08 | GW | `test_services_helpers.py` · `MatchPositionTests` |
+| TC-U-65 | JJJJ-MM wird zum Monatsersten; 2020-01 und 2100-12 sind gültig. | REQ-04, REQ-10 | GW | `test_view_helpers.py` · `ParseMonthTests` |
+| TC-U-66 | Jahre außerhalb 2020–2100, Monat 13 und Text sind ungültig. | REQ-04, REQ-10 | GW/ÄK | `test_view_helpers.py` · `ParseMonthTests` |
+| TC-U-67 | Gültige Woche wird übernommen, sonst die vorausgewählte Woche. | REQ-04, REQ-10 | ÄK | `test_view_helpers.py` · `SelectedWeekTests` |
+| TC-U-68 | Januar 2027 beginnt in KW 53 – auch diese Woche ist wählbar. | REQ-04, REQ-10 | GW | `test_view_helpers.py` · `SelectedWeekTests` |
+| TC-U-69 | Folgemonat auch am Monatsende, Jahreswechsel und im Schaltjahr. | REQ-06, REQ-10 | GW | `test_view_helpers.py` · `DateHelperTests` |
+| TC-U-70 | Weiterleitung behält Monat und Woche als Parameter. | REQ-06, REQ-10 | ÄK | `test_view_helpers.py` · `DateHelperTests` |
+| TC-U-71 | Werte 0–3 werden gelesen, Slots ohne Feld übersprungen. | REQ-06 | ÄK | `test_view_helpers.py` · `ParsePrioritiesTests` |
+| TC-U-72 | 4, −1 und Text sind keine gültige Priorität. | REQ-06 | GW | `test_view_helpers.py` · `ParsePrioritiesTests` |
+| TC-U-73 | Gesamtzahl und Mix werden gelesen; fehlender Mix zählt 0. | REQ-04 | ÄK | `test_view_helpers.py` · `ParseDemandTests` |
+| TC-U-74 | Mix über der Gesamtzahl erzeugt eine Fehlermeldung. | REQ-04 | ET | `test_view_helpers.py` · `ParseDemandTests` |
+| TC-U-75 | 0 und MAX_PER_SLOT sind gültig, −1 und MAX+1 nicht. | REQ-04 | GW | `test_view_helpers.py` · `ParseDemandTests` |
+| TC-U-76 | Text oder Kommazahl ergibt eine Fehlermeldung, keine Zeile. | REQ-04 | ÄK | `test_view_helpers.py` · `ParseDemandTests` |
+| TC-U-77 | Montag/Frühschicht wird auf alle Montage übertragen. | REQ-04 | ÄK | `test_view_helpers.py` · `ExpandToMonthTests` |
+| TC-U-78 | 25.12. bleibt ohne Bedarf, außer er wurde selbst bearbeitet. | RB-03 | ET | `test_view_helpers.py` · `ExpandToMonthTests` |
+| TC-U-79 | Vornamen, offene Positionen und Rollen werden gezählt. | REQ-09/10 | ÄK | `test_view_helpers.py` · `CellSummaryTests` |
+| TC-U-80 | Zelle ohne Positionen ergibt leere Texte und 0 offene Positionen. | REQ-09, REQ-10 | GW | `test_view_helpers.py` · `CellSummaryTests` |
+| TC-U-81 | Ende gleich oder vor Beginn ist ungültig. | REQ-03 AK 2 | GW | `test_forms.py` · `TemplateFormTests` |
+| TC-U-82 | Ende eine Minute nach Beginn ist gültig. | REQ-03 | GW | `test_forms.py` · `TemplateFormTests` |
+| TC-U-83 | Urlaubsende einen Tag vor Beginn ist ungültig. | REQ-14 | GW | `test_forms.py` · `VacationFormTests` |
+| TC-U-84 | Ein einzelner Urlaubstag (Beginn = Ende) ist gültig. | REQ-14 | GW | `test_forms.py` · `VacationFormTests` |
+| TC-U-85 | Leeres Passwort bleibt leer, schwaches wird abgelehnt. | REQ-02 | ÄK | `test_forms.py` · `EmployeeFormTests` |
+| TC-U-86 | Beim Anlegen werden alle Pflichtfelder genannt. | REQ-02 AK 2 | ÄK | `test_forms.py` · `EmployeeFormTests` |
+| TC-U-87 | Beim Bearbeiten ist das Passwort kein Pflichtfeld. | ABW-02 | ÄK | `test_forms.py` · `EmployeeFormTests` |
+| TC-U-88 | E-Mail wird kleingeschrieben; vergebene Adresse abgelehnt. | REQ-02 | ÄK | `test_forms.py` · `EmployeeFormTests` |
+| TC-U-89 | Person zuweisen und gleichzeitig tauschen ist widersprüchlich. | REQ-11 | ET | `test_forms.py` · `SmallFormTests` |
+| TC-U-90 | Geöffnete Wochentage des Monats sind vorausgewählt. | REQ-22 | ÄK | `test_forms.py` · `SmallFormTests` |
+| TC-U-91 | Freie Position geht an Priorität 1; Zeile wird ergänzt. | REQ-08 | ÄK | `test_autofill_corrections.py` · `FillSlotTests` |
+| TC-U-92 | Person im Urlaub wird übergangen. | REQ-14 | ÄK | `test_autofill_corrections.py` · `FillSlotTests` |
+| TC-U-93 | Kassenposition nur für qualifizierte Person, trotz Prio 3. | REQ-09 | ÄK | `test_autofill_corrections.py` · `FillSlotTests` |
+| TC-U-94 | Inaktive und bereits belegte Personen fehlen. | REQ-08 | ÄK | `test_autofill_corrections.py` · `FillSlotTests` |
+| TC-U-95 | Zwei Positionen, eine Person – nur eine Position besetzt. | REQ-08 | GW | `test_autofill_corrections.py` · `FillSlotTests` |
+| TC-U-96 | Ohne Auswahl wird die Position geleert. | REQ-11 | ÄK | `test_autofill_corrections.py` · `CorrectionChangesTests` |
+| TC-U-97 | Tausch zweier Positionen vertauscht die Personen. | REQ-11 | ÄK | `test_autofill_corrections.py` · `CorrectionChangesTests` |
+| TC-U-98 | Tausch mit einer inaktiven Person ist nicht möglich. | REQ-11 | ET | `test_autofill_corrections.py` · `CorrectionChangesTests` |
+| TC-U-99 | Position leeren erzeugt weder Fehler noch Hinweise. | REQ-11 | ÄK | `test_autofill_corrections.py` · `CorrectionMessagesTests` |
+| TC-U-100 | Überschneidung mit eigener Schicht ist ein harter Fehler. | REQ-11 | ET | `test_autofill_corrections.py` · `CorrectionMessagesTests` |
+| TC-U-101 | Mehr als 10 h am Tag ist ein harter Fehler. | REQ-11, RB-01 | ET | `test_autofill_corrections.py` · `CorrectionMessagesTests` |
+| TC-U-102 | Priorität 3 und Urlaub sind nur bestätigbare Hinweise. | REQ-11 | ÄK | `test_autofill_corrections.py` · `CorrectionMessagesTests` |
+| TC-U-103 | Position zeigt Namen bzw. „Unbesetzt“. | REQ-09 | ÄK | `test_models_str.py` · `ModelTextTests` |
+| TC-U-104 | Veröffentlichte Position mit Namen bzw. „Unbesetzt“. | REQ-10 | ÄK | `test_models_str.py` · `ModelTextTests` |
+| TC-U-105 | Monat als MM/JJJJ, Ausnahmetag mit Öffnungsstatus. | REQ-22 | ÄK | `test_models_str.py` · `ModelTextTests` |
+| TC-U-106 | Slot = Datum + Schichtvorlage. | REQ-04 | ÄK | `test_models_str.py` · `ModelTextTests` |
+| TC-U-107 | Woche ab 9.11. – KW 46, Vor- und Folgewoche gesetzt. | REQ-10 | ÄK | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-108 | Kein Montag bzw. Text – Woche der ersten veröffentlichten Schicht. | REQ-10 | ÄK | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-109 | Im laufenden Monat öffnet die Woche mit dem heutigen Tag. | REQ-10 | ÄK | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-110 | Ohne Schichten erste Woche (ab 26.10.), kein Vorgänger. | REQ-10 | GW | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-111 | Letzte Woche ab 30.11. – kein Nachfolger, Dezembertage „outside“. | REQ-10 | GW | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-112 | Zeilen je Schicht, nach Beginn sortiert; andere Wochen fehlen. | REQ-10 | ÄK | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-113 | Eigene Positionen der angemeldeten Person sind markiert. | REQ-10 | ÄK | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-114 | Sechs Wochen für November 2026, von KW 44 bis KW 49. | REQ-10 | GW | `test_timetable_and_state.py` · `PublishedTimetableTests` |
+| TC-U-115 | Standard Mo–Sa – Dezember 2026 hat 27 Öffnungstage. | REQ-22 | ÄK | `test_timetable_and_state.py` · `OpeningDayTests` |
+| TC-U-116 | Verkaufsoffener Sonntag 6.12. offen, 24.12. geschlossen. | REQ-22 | ET | `test_timetable_and_state.py` · `OpeningDayTests` |
+| TC-U-117 | Alle sieben Wochentage – jeder Kalendertag ist geöffnet. | REQ-22 | GW | `test_timetable_and_state.py` · `OpeningDayTests` |
+| TC-U-118 | Zusammenfassung nennt Wochentage und Ausnahmen. | REQ-22 | ÄK | `test_timetable_and_state.py` · `OpeningDayTests` |
+| TC-U-119 | Ohne Ausnahmen nur die Wochentage. | REQ-22 | GW | `test_timetable_and_state.py` · `OpeningDayTests` |
+| TC-U-120 | Gleicher Planstand ergibt dieselbe SHA-256-Prüfsumme. | REQ-11 | ÄK | `test_timetable_and_state.py` · `CorrectionStateTests` |
+| TC-U-121 | Geänderte Zuweisung ergibt eine andere Prüfsumme. | REQ-11 | ET | `test_timetable_and_state.py` · `CorrectionStateTests` |
+| TC-U-122 | Freier Name wird übernommen, vergebener abgelehnt. | REQ-03 | ÄK | `test_timetable_and_state.py` · `UniqueNameTests` |
+| TC-U-123 | Beim Bearbeiten zählt der eigene Datensatz nicht als Dublette. | REQ-03 | ÄK | `test_timetable_and_state.py` · `UniqueNameTests` |
+| TC-U-124 | Nur Konten der Gruppe „Planung“ gelten als Planung. | QR-03 | ÄK | `test_timetable_and_state.py` · `PlannerRoleTests` |
+| TC-U-125 | Ohne Demodatum gilt das lokale Datum der Zeitzone. | QR-03 | ÄK | `test_timetable_and_state.py` · `PlannerRoleTests` |
 
 ---
 

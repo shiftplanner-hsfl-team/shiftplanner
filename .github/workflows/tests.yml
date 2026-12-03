@@ -22,6 +22,8 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
+      - name: Unit-Tests (Basis der Testpyramide, ohne Datenbank)
+        run: python manage.py test tests.unit --verbosity 1
       - name: Unit-, Komponenten- und Akzeptanztests mit Abdeckung (Testkonzept, Abschnitt 3)
         run: |
           coverage run manage.py test apps.planning tests.unit tests.acceptance --verbosity 1
