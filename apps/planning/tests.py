@@ -1262,6 +1262,59 @@ class UserTestSetupTests(TestCase):
             )
             self.assertEqual(Submission.objects.filter(month=month, submitted=True).count(), 11)
 
+    def test_p6_test_months_open_with_own_tester(self):
+        """Testplan P6, Abschnitt 3: Februar bis April 2027, Frist 08.12., je eine Testperson."""
+        for month_date, tester in [
+            (date(2027, 2, 1), 'Mia'),
+            (date(2027, 3, 1), 'Tom'),
+            (date(2027, 4, 1), 'Lina'),
+        ]:
+            month = Month.objects.get(date=month_date)
+            self.assertEqual(month.deadline, date(2026, 12, 8))
+            self.assertEqual(
+                set(Slot.objects.filter(month=month).values_list('total', flat=True)), {0}
+            )
+            self.assertFalse(
+                Submission.objects.get(month=month, employee__user__first_name=tester).submitted
+            )
+            self.assertEqual(Submission.objects.filter(month=month, submitted=True).count(), 11)
+            self.assertFalse(
+                Availability.objects.filter(
+                    slot__month=month, employee__user__first_name=tester
+                ).exists()
+            )
+
+    def test_p6_gap_shifts_have_no_availability(self):
+        """Je P6-Monat ist die vorbereitete Spätschicht für niemanden verfügbar (Aufgabe P2)."""
+        for gap in [date(2027, 2, 12), date(2027, 3, 12), date(2027, 4, 16)]:
+            available = Availability.objects.filter(
+                slot__date=gap, slot__template__name='Spätschicht', priority__gt=0
+            )
+            self.assertFalse(available.exists(), gap)
+
+    def test_p6_planner_accounts_belong_to_demo_company(self):
+        """planung1–3 sind Planungskonten im Demobetrieb und können sich anmelden."""
+        nora = User.objects.get(username='nora.krueger@example.com')
+        for number in range(1, 4):
+            user = User.objects.get(username=f'planung{number}@example.com')
+            self.assertTrue(user.groups.filter(name='Planung').exists())
+            self.assertEqual(user.companyaccount.company_id, nora.companyaccount.company_id)
+            self.assertTrue(self.client.login(username=user.username, password='ShiftDemo2026!'))
+            response = self.client.get('/bedarf/?month=2027-02')
+            self.assertEqual(response.status_code, 200)
+            self.client.logout()
+
+    def test_p6_rerun_keeps_planner_passwords(self):
+        """Ein Neustart der Demo setzt geänderte Kennwörter nicht zurück."""
+        from io import StringIO
+
+        user = User.objects.get(username='planung1@example.com')
+        user.set_password('Anderes-Kennwort-2026')
+        user.save()
+        call_command('prepare_usertests', stdout=StringIO())
+        user.refresh_from_db()
+        self.assertTrue(user.check_password('Anderes-Kennwort-2026'))
+
     def test_rerun_does_not_change_running_tests(self):
         from io import StringIO
 
