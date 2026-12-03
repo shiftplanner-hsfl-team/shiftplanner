@@ -278,8 +278,18 @@ def dashboard(request, ctx):
         ctx['next_steps'] = [
             {'label': label, 'url': reverse(name), 'done': done} for label, name, done in steps
         ]
+        # Offene Positionen sind zulässig; ihre Anzahl informiert, blockiert aber
+        # nicht den nächsten Schritt zur Veröffentlichung (REQ-09).
+        gaps_step = ctx['next_steps'][2]
+        gaps_step['informational'] = True
+        gaps_step['unfilled_count'] = unfilled if current_plan else None
         ctx['next_open_step'] = next(
-            (step for step in ctx['next_steps'] if not step['done']), None
+            (
+                step
+                for step in ctx['next_steps']
+                if not step['done'] and not step.get('informational')
+            ),
+            None,
         )
         return render(request, 'planning/dashboard.html', ctx)
     employee = get_object_or_404(Employee, user=request.user, company=ctx['company'])

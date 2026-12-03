@@ -51,6 +51,27 @@ class NextStepsTests(TestCase):
         self.assertContains(response, 'Verfügbarkeiten eingeben')
         self.assertContains(response, '/meine-verfuegbarkeiten/?month=')
 
+    def test_unfilled_positions_do_not_block_publication(self):
+        Submission.objects.update(submitted=True)
+        plan = generate_plan(self.month)
+        missing = plan.assignments.filter(employee__isnull=True).count()
+        self.assertGreater(missing, 0)
+        response = self.client.get(self.url)
+        self.assertContains(response, f'{missing} unbesetzt')
+        self.assertEqual(
+            response.context['next_open_step']['label'], 'Schichtplan veröffentlichen'
+        )
+        user = User.objects.get(email='nora.krueger@example.com')
+        publish_plan(self.month, user, publication_preview(self.month)['state'], acknowledge=True)
+        response = self.client.get(self.url)
+        self.assertContains(response, f'{missing} unbesetzt')
+        self.assertIsNone(response.context['next_open_step'])
+
+    def test_no_plan_does_not_send_planner_to_publication(self):
+        response = self.client.get(self.url)
+        self.assertContains(response, 'Ausstehend')
+        self.assertEqual(response.context['next_open_step']['label'], 'Schichtplan erzeugen')
+
     def test_demand_explains_minimum_qualification(self):
         response = self.client.get('/bedarf/?month=' + self.month.date.strftime('%Y-%m'))
         self.assertContains(response, 'davon mindestens 1 mit Kassenqualifikation')
