@@ -4,7 +4,7 @@
   </label>
   <div class="week-field">
     <label for="planning-week">Woche</label>
-    <select id="planning-week" name="week">
+    <select id="planning-week" name="week" data-auto-week>
       {% for w in weeks %}
         <option value="{{ w }}"{% if week == w %} selected{% endif %}>KW {{ w }}</option>
       {% endfor %}
