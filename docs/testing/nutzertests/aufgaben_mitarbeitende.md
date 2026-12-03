@@ -1,14 +1,16 @@
 # ShiftPlanner – Aufgaben für Mitarbeitende
 
-Vielen Dank, dass du uns erneut hilfst! Wir möchten herausfinden, ob ShiftPlanner ohne Erklärung verständlich ist. **Getestet wird die App, nicht du.** Wenn etwas nicht klappt, ist das für uns ein wertvoller Hinweis.
+Vielen Dank, dass du uns noch einmal hilfst! Seit deinem letzten Test haben wir ShiftPlanner nach euren Rückmeldungen verbessert. Wir möchten herausfinden, ob die Bedienung jetzt leichter fällt. **Getestet wird die App, nicht du.** Wenn etwas nicht klappt, ist das für uns ein wertvoller Hinweis.
 
-**Dauer:** ca. 15 Minuten · **Gerät:** bitte dein **Smartphone** · **Bitte ohne Hilfe bearbeiten.** Wenn du nicht weiterkommst, notiere das und mach mit der nächsten Aufgabe weiter.
+**Dauer:** ca. 10 Minuten · **Gerät:** bitte dein **Smartphone** · **Bitte ohne Hilfe bearbeiten.** Wenn du nicht weiterkommst, notiere das und mach mit der nächsten Aufgabe weiter.
 
 **Zugang:** https://shiftplanner-demo-93eu.onrender.com
 E-Mail: ______________________ · Passwort: `ShiftDemo2026!`
 **Dein Planungsmonat:** ______________ · **Deine Woche für Aufgabe M1:** ______________
 
 Hinweis: Die Demo kann beim ersten Aufruf bis zu einer Minute laden. Bitte nur fiktive Angaben eingeben.
+
+**Wichtig:** Bitte mach nach der Abgabe einen **Screenshot (Pflicht)** und schick ihn mit dem Bogen zurück.
 
 ---
 
@@ -28,17 +30,7 @@ Gib deine Angaben anschließend **verbindlich ab**.
 
 War klar, was die Prioritäten bedeuten? Was hat gestört?
 
-&nbsp;
-
-## Aufgabe M2 – Deinen Schichtplan finden
-
-Für **November 2026** ist bereits ein Plan veröffentlicht. Finde heraus, **an welchen Tagen du in der Woche vom 9. bis 14. November arbeitest** und in welcher Schicht.
-
-| Beginn (Uhrzeit) | Ende (Uhrzeit) | Geschafft? | Wie schwierig war die Aufgabe? (1 = sehr schwer … 7 = sehr leicht) |
-|---|---|---|---|
-| | | ☐ ja ☐ teilweise ☐ nein | 1 ☐ 2 ☐ 3 ☐ 4 ☐ 5 ☐ 6 ☐ 7 ☐ |
-
-Deine Antwort (Tage und Schichten):
+📷 **Screenshot (Pflicht):** deine Verfügbarkeiten mit dem Status „Abgegeben“.
 
 &nbsp;
 
@@ -59,4 +51,4 @@ Wie sehr stimmst du zu? (1 = stimme überhaupt nicht zu … 7 = stimme voll zu)
 
 **Smartphone und Browser** (z. B. iPhone, Safari): ______________
 
-Bitte schick das ausgefüllte Blatt (oder ein Foto davon) an deine Kontaktperson zurück. Danke!
+Bitte schick das ausgefüllte Blatt (oder ein Foto davon) **zusammen mit dem Screenshot** an deine Kontaktperson zurück. Danke!
