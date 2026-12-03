@@ -1,10 +1,11 @@
 # Architektur ShiftPlanner
 
-Stand: 23.11.2026 (P5). Verantwortlich: Architektur und Entwurf (Mahdi Fazeli),
-ab 23.11.2026 vertretungsweise Bennet Schalow.
+Stand: 03.12.2026 (P6). Verantwortlich: Architektur und Entwurf (Mahdi Fazeli);
+vom 23.11. bis 02.12.2026 vertretungsweise Bennet Schalow.
 Der erste Prototyp (P3) wurde mit Codex, die Sprint-1-Erweiterungen mit Claude als
 Hilfswerkzeug erstellt; jede Änderung wurde per Pull Request im Team reviewt.
-Diagramme: `docs/design/*.puml` (Komponenten, Klassen, ER, Sequenz, Aktivität, Use Cases).
+Diagramme: `docs/design/*.puml` (Komponenten, Klassen, ER, Sequenz, Aktivität, Use Cases,
+Verteilung).
 
 ## Architekturstil und Begründung
 
@@ -141,7 +142,8 @@ die Position bleibt „unbesetzt“.
 
 Mehrere getrennte Betriebe je Installation; ein Betrieb pro Konto. SQLite und der
 Django-Entwicklungsserver dienen der lokalen Entwicklung. Die Online-Demo verwendet
-PostgreSQL und Gunicorn; diese Konfiguration liegt auf `deploy/render-demo`.
+PostgreSQL und Gunicorn; die Konfiguration liegt seit PR #77 in `render.yaml` auf `main`
+(Abschnitt „Verteilung“).
 Der zusätzliche CI-Job verwendet PostgreSQL 18 über `tests/postgres_settings.py`.
 Transaktionen kapseln Mehrfachänderungen. Zeilensperren über `select_for_update()`
 wirken auf PostgreSQL; SQLite bietet diese Zeilensperren nicht. Ein Mehrbenutzer-
@@ -199,3 +201,56 @@ java -Djava.awt.headless=true -jar /pfad/zu/plantuml.jar -charset UTF-8 -failfas
 Nach Änderungen werden die Exporte visuell und über die eingebetteten
 PlantUML-Quellen geprüft. Die fachliche Freigabe und der Abschluss der Inspektion
 erfolgen durch die Moderation im Issue #58.
+
+## Verteilung (Online-Demo, seit PR #77)
+
+Das Verteilungsdiagramm `docs/design/verteilung.puml` zeigt, auf welchen Knoten die
+Software in der Online-Demo läuft. Der Browser der Nutzenden spricht per HTTPS mit
+einem Render Web Service (Region Frankfurt). Dort nimmt Gunicorn als WSGI-Server die
+Anfragen entgegen und übergibt sie an die Django-Anwendung; statische Dateien (CSS,
+JavaScript, Schriften) liefert WhiteNoise direkt aus der Anwendung aus, sodass kein
+eigener Webserver nötig ist. Die Daten liegen in einer Render-PostgreSQL-Datenbank,
+die über die Umgebungsvariable `DATABASE_URL` angebunden ist. Die gesamte Konfiguration
+steht als „Infrastructure as Code“ in `render.yaml` im Repository; Render baut bei
+einem Deploy den Branch `main`.
+
+Beim Start führt der Dienst nacheinander `migrate`, `seed_demo` und
+`prepare_usertests` aus und startet danach Gunicorn. Beide Befehle sind idempotent:
+Sie legen fehlende Demodaten an, verändern aber keine vorhandenen Eingaben und keine
+Kennwörter. Das ist wichtig, weil der kostenlose Dienst nach Inaktivität schläft und
+bei jedem Aufwecken neu startet; laufende Tests mit Nutzenden werden dadurch nicht
+überschrieben. Der Demo-Modus (`SHIFTPLANNER_PUBLIC_DEMO=1`) ist vom Debug-Modus
+getrennt; in der Online-Demo ist `DJANGO_DEBUG=0`, Cookies werden nur über HTTPS
+gesendet, und der Proxy-Header von Render wird für die HTTPS-Erkennung ausgewertet.
+
+**Begründung der Wahl:** Render bietet für Python-Webdienste und PostgreSQL einen
+kostenlosen Einstieg, liest die Konfiguration aus dem Repository und unterstützt
+dieselbe Datenbank, gegen die auch die CI testet (PostgreSQL). Dadurch entspricht die
+Testumgebung der Betriebsumgebung; der Defekt DEF-01 aus P4 hat gezeigt, dass reine
+SQLite-Tests Fehler der Produktionsdatenbank übersehen. **Grenze:** Die kostenlose
+Datenbank läuft 30 Tage nach ihrer Erstellung ab und wird nach weiteren 14 Tagen
+gelöscht; vor Ablauf muss sie erneuert oder auf einen bezahlten Tarif umgestellt
+werden. Für einen echten Betrieb wären außerdem ein bezahlter Tarif ohne Ruhezustand,
+Sicherungen und eine eigene Domain nötig.
+
+## Änderungen seit P5 (Sprint zu P6)
+
+Die Konsequenzen aus dem Nutzertest P5 (K1 bis K3) wurden umgesetzt, ohne die
+Schichtenarchitektur zu verändern; alle Änderungen liegen in den Schichten
+„Darstellung“ und „Zugriff und Abläufe“:
+
+| Änderung | Anforderung / Ursache | Schicht und Dateien | PR |
+|---|---|---|---|
+| Aktueller Monat und aktuelle Kalenderwoche sind vorausgewählt; Pfeile und „Aktuelle Woche“ zum Blättern, auch über den Jahreswechsel (KW 53 → KW 1) | K1 (#50) | Zugriff: `views.py` (`context`, `selected_week`); Darstellung: `monthbar.html`, `week_navigation.html` | #76 |
+| Wochen-Auswahlliste aktualisiert die Ansicht sofort, mit Warnung vor dem Verlust ungespeicherter Eingaben; ohne JavaScript bleibt „Anzeigen“ nutzbar (progressive Verbesserung) | K1 (#50) | Darstellung: `static/planning/app.js`, `monthbar.html`, `employee_plan.html` | #81/#82 |
+| Startseite der Planung zeigt „Deine nächsten Schritte“ (Bedarf → Plan erzeugen → Unbesetzte prüfen → Veröffentlichen) mit Status und Button zum nächsten offenen Schritt; Mitarbeitende erhalten einen direkten Button zur Eingabe | K2 (#51) | Zugriff: `views.py` (`dashboard`); Darstellung: `dashboard.html`, `employee_home.html` | #81/#82 |
+| Unbesetzte Positionen werden als Hinweis mit Anzahl angezeigt und blockieren den Schritt „Veröffentlichen“ nicht | REQ-09; Befund aus dem Review zu #82 | Zugriff: `views.py` (`dashboard`); Darstellung: `dashboard.html` | #84 |
+| Erklärender Hinweis zu Gesamtzahl und Mindestqualifikationen im Bedarfsformular | K3 (#52) | Darstellung: `demand.html` | #81/#82 |
+| Testdaten für den Nutzertest P6: drei Planungskonten und drei unberührte Testmonate | Testplan P6 | Werkzeug: `management/commands/prepare_usertests.py` | #83 |
+
+Die Fachmodule (`services.py`, `corrections.py`, `autofill.py`, `publications.py`,
+`rules.py`) und das Datenmodell sind unverändert; es war keine Migration nötig.
+Klassen-, ER- und Komponentendiagramm bleiben daher gültig. Der Ablauf im
+Aktivitätsdiagramm `aktivitaet_monatsablauf.puml` ist ebenfalls unverändert; die
+Startseite macht ihn lediglich als Schrittfolge sichtbar.
+
