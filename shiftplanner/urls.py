@@ -12,7 +12,8 @@ urlpatterns = [
     path(
         'anmelden/',
         auth_views.LoginView.as_view(
-            template_name='planning/login.html', extra_context={'demo_mode': settings.DEBUG}
+            template_name='planning/login.html',
+            extra_context={'demo_mode': settings.DEBUG or settings.PUBLIC_DEMO},
         ),
         name='login',
     ),

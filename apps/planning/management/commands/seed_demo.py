@@ -33,7 +33,7 @@ CONTRACTS = [
 class Command(BaseCommand):
     """Management-Befehl ``seed_demo``: legt fiktive Demodaten an."""
 
-    help = 'Fiktive Nordlicht-Demodaten für November 2026 anlegen (nur DEBUG).'
+    help = 'Fiktive Nordlicht-Demodaten für November 2026 anlegen (Debug- oder Demo-Modus).'
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -42,8 +42,10 @@ class Command(BaseCommand):
         Raises:
             CommandError: Wenn DEBUG nicht aktiv ist.
         """
-        if not settings.DEBUG:
-            raise CommandError('Demodaten dürfen nur mit DJANGO_DEBUG=1 angelegt werden.')
+        if not (settings.DEBUG or settings.PUBLIC_DEMO):
+            raise CommandError(
+                'Demodaten erfordern den Debug- oder ausdrücklich aktivierten Demo-Modus.'
+            )
         if User.objects.exists():
             call_command('seed_test_companies', verbosity=0)
             self.stdout.write('Bereits Benutzer vorhanden. Keine Daten geändert.')
