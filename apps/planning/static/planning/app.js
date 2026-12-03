@@ -21,12 +21,26 @@ for (const form of document.querySelectorAll('[data-busy]')) {
 // Warn only when navigating away from unsaved form edits.
 let dirty = false;
 for (const form of document.querySelectorAll('#demand-form, #availability-form')) {
+  form.addEventListener('input', () => { dirty = true; });
   form.addEventListener('change', () => { dirty = true; });
   form.addEventListener('submit', () => { dirty = false; });
 }
 window.addEventListener('beforeunload', event => {
   if (dirty) { event.preventDefault(); event.returnValue = ''; }
 });
+
+for (const select of document.querySelectorAll('[data-auto-week]')) {
+  let previous = select.value;
+  select.addEventListener('change', () => {
+    if (dirty && !window.confirm('Ungespeicherte Eingaben gehen beim Wochenwechsel verloren. Fortfahren?')) {
+      select.value = previous;
+      return;
+    }
+    previous = select.value;
+    dirty = false;
+    select.form.requestSubmit();
+  });
+}
 
 for (const button of document.querySelectorAll('[data-show-days]')) {
   const extras = document.querySelectorAll('[data-extra-day]');

@@ -257,6 +257,30 @@ def dashboard(request, ctx):
         ctx['template_count'] = ShiftTemplate.objects.filter(company=ctx['company']).count()
         ctx['slot_count'] = sum(s.total > 0 for s in ctx['slots'])
         ctx['deadline_form'] = DeadlineForm(initial={'deadline': ctx['month'].deadline})
+        plan = ctx['plan']
+        current_plan = bool(plan and plan.revision == ctx['month'].revision)
+        unfilled = plan.assignments.filter(employee__isnull=True).count() if plan else None
+        publication = PublishedPlan.objects.filter(month=ctx['month']).first()
+        published = False
+        if plan and publication and plan.assignments.exists():
+            preview = publication_preview(ctx['month'])
+            published = (
+                current_plan
+                and publication.source_fingerprint == preview['state']['fingerprint']
+                and publication.source_input_revision == ctx['month'].revision
+            )
+        steps = [
+            ('Personalbedarf festlegen', 'demand', ctx['month'].demand_saved),
+            ('Schichtplan erzeugen', 'generate', current_plan),
+            ('Unbesetzte Schichten prüfen', 'unfilled', current_plan and unfilled == 0),
+            ('Schichtplan veröffentlichen', 'publish', published),
+        ]
+        ctx['next_steps'] = [
+            {'label': label, 'url': reverse(name), 'done': done} for label, name, done in steps
+        ]
+        ctx['next_open_step'] = next(
+            (step for step in ctx['next_steps'] if not step['done']), None
+        )
         return render(request, 'planning/dashboard.html', ctx)
     employee = get_object_or_404(Employee, user=request.user, company=ctx['company'])
     ctx['submission'] = Submission.objects.filter(employee=employee, month=ctx['month']).first()
