@@ -112,6 +112,26 @@ class BrowserTests(StaticLiveServerTestCase):
             self.assert_no_overflow()
             self.logout()
 
+    def test_week_controls_match_height_and_navigate(self):
+        self.login('nora.krueger')
+        self.page.get_by_role('link', name='Personalbedarf', exact=True).click()
+        week = self.page.get_by_label('Woche', exact=True)
+        for width in (1440, 360):
+            self.page.set_viewport_size({'width': width, 'height': 900})
+            expect(week).to_have_value('43')
+            for control in ('Anzeigen', 'Vorherige Woche', 'Aktuelle Woche', 'Nächste Woche'):
+                role = 'button' if control == 'Anzeigen' else 'link'
+                button = self.page.get_by_role(role, name=control, exact=True)
+                self.assertEqual(week.bounding_box()['height'], button.bounding_box()['height'])
+            self.page.get_by_role('link', name='Nächste Woche').click()
+            expect(week).to_have_value('44')
+            self.page.get_by_role('link', name='Vorherige Woche').click()
+            self.page.goto(self.live_server_url + '/bedarf/?month=2026-11&week=46')
+            self.page.get_by_role('link', name='Aktuelle Woche', exact=True).click()
+            expect(self.page.get_by_label('Planungsmonat')).to_have_value('2026-10')
+            expect(week).to_have_value('43')
+            self.assert_no_overflow()
+
     def test_planner_demand_template_and_qualification(self):
         self.login('nora.krueger')
         self.page.get_by_role('link', name='Personalbedarf', exact=True).click()
@@ -146,7 +166,7 @@ class BrowserTests(StaticLiveServerTestCase):
         self.page.set_viewport_size({'width': 360, 'height': 900})
         for name in ['ben.fischer', 'eva.koch']:
             self.login(name)
-            self.page.goto(self.live_server_url + '/meine-verfuegbarkeiten/')
+            self.page.goto(self.live_server_url + '/meine-verfuegbarkeiten/?month=2026-11')
             field = self.page.locator('select[data-mirror]').first
             field.select_option('1')
             self.page.get_by_role('button', name='Entwurf speichern', exact=True).click()
@@ -158,7 +178,7 @@ class BrowserTests(StaticLiveServerTestCase):
             self.logout()
         self.page.set_viewport_size({'width': 1440, 'height': 1000})
         self.login('nora.krueger')
-        self.page.goto(self.live_server_url + '/plan/erzeugen/')
+        self.page.goto(self.live_server_url + '/plan/erzeugen/?month=2026-11')
         self.page.get_by_role('button', name='Schichtplan erzeugen', exact=True).click()
         self.page.wait_for_url('**/plan/?*')
         expect(self.page.get_by_text('Erzeugt · Bearbeitbar', exact=True)).to_be_visible()
@@ -207,6 +227,7 @@ class BrowserTests(StaticLiveServerTestCase):
         self.logout()
         self.page.set_viewport_size({'width': 360, 'height': 900})
         self.login('lea.meyer')
+        self.page.goto(self.live_server_url + '/?month=2026-11')
         self.page.get_by_role('link', name='Schichtplan ansehen', exact=True).click()
         expect(
             self.page.get_by_role('heading', name='Meine Schichten', exact=True)
@@ -248,7 +269,7 @@ class BrowserTests(StaticLiveServerTestCase):
         self.page.keyboard.type('ShiftDemo2026!')
         self.page.keyboard.press('Enter')
         self.page.wait_for_url(self.live_server_url + '/')
-        self.page.goto(self.live_server_url + '/meine-verfuegbarkeiten/')
+        self.page.goto(self.live_server_url + '/meine-verfuegbarkeiten/?month=2026-11')
         self.assert_no_overflow()
         expect(self.page.locator('.day-card:visible')).to_have_count(4)
         self.page.get_by_role('button', name='Weitere Tage').click()

@@ -51,6 +51,7 @@ from .models import (
 from .publications import publication_preview, publish_plan, published_timetable, team_plan_visible
 from .rules import Shift
 from .services import (
+    dates_for_month,
     ensure_slots,
     generate_plan,
     input_open,
@@ -62,6 +63,7 @@ from .services import (
     save_employee,
     set_deadline,
     set_opening,
+    today,
     touch,
 )
 
@@ -124,22 +126,22 @@ def parse_month(raw):
     return day
 
 
-def selected_week(request, weeks):
-    """Bestimmt die angezeigte Kalenderwoche; ungültige Angaben fallen auf die erste zurück.
+def selected_week(request, weeks, default):
+    """Bestimmt die angezeigte Kalenderwoche; ungültige Angaben fallen auf die Vorauswahl zurück.
 
     Args:
         request: Aktuelle Anfrage mit optionalem GET-Parameter ``week``.
-        weeks: Sortierte Liste der Kalenderwochen des Monats.
+        weeks: Kalenderwochen des Monats in zeitlicher Reihenfolge.
+        default: Vorausgewählte Woche.
 
     Returns:
         Gültige Kalenderwoche (int).
     """
-    first = weeks[0] if weeks else 1
     try:
-        week = int(request.GET.get('week', first))
+        week = int(request.GET.get('week', default))
     except ValueError:
-        return first
-    return week if not weeks or week in weeks else first
+        return default
+    return week if week in weeks else default
 
 
 def context(request):
@@ -154,7 +156,8 @@ def context(request):
     Raises:
         ValueError: Bei ungültigem Monatsparameter.
     """
-    raw = request.GET.get('month') or request.POST.get('month') or '2026-11'
+    current = today()
+    raw = request.GET.get('month') or request.POST.get('month') or current.strftime('%Y-%m')
     day = parse_month(raw)
     try:
         company = request.user.companyaccount.company
@@ -164,8 +167,11 @@ def context(request):
     ensure_slots(month)
     slots = month_slots(month).select_related('template').prefetch_related('needs__qualification')
     dates = sorted({s.date for s in slots})
-    weeks = sorted({d.isocalendar().week for d in dates})
-    week = selected_week(request, weeks)
+    current_month = day == current.replace(day=1)
+    weeks = list(dict.fromkeys(d.isocalendar().week for d in dates_for_month(day)))
+    default = (current if current_month else (dates[0] if dates else day)).isocalendar().week
+    week = selected_week(request, weeks, default)
+    index = weeks.index(week)
     user = request.user
     return dict(
         month=month,
@@ -177,6 +183,8 @@ def context(request):
         days=[d for d in dates if d.isocalendar().week == week],
         week=week,
         weeks=weeks,
+        previous_week=weeks[index - 1] if index else None,
+        next_week=weeks[index + 1] if index + 1 < len(weeks) else None,
         planner=is_planner(user),
         readiness=readiness(month),
         display_name=user.get_full_name() or user.username,

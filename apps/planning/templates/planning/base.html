@@ -17,7 +17,7 @@
 <header class="mobile-header"><a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'planning/icons/9bc24.svg' %}" width="24" height="24" alt="">ShiftPlanner</a><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="avatar" title="Abmelden">{{ initials }}</button></form></header>
 {% endif %}
 <main id="main" class="{% if not user.is_authenticated %}login-main{% endif %}">
-{% if user.is_authenticated %}<div class="eyebrow"><span>{% if planner %}PLANUNGSBEREICH{% else %}MEIN ARBEITSALLTAG{% endif %} · {{ company.name }}</span><span class="badge">MVP · Demo</span></div>{% endif %}
+{% if user.is_authenticated %}<div class="eyebrow"><span>{% if planner %}PLANUNGSBEREICH{% else %}MEIN ARBEITSALLTAG{% endif %} · {{ company.name }}</span><span class="badge">Demo</span></div>{% endif %}
 {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
 {% block content %}{% endblock %}</main>
 {% if user.is_authenticated %}<nav class="mobile-nav" aria-label="Mobile Navigation"><a href="{% url 'dashboard' %}"><img src="{% static 'planning/icons/f6cf7.svg' %}" width="20" height="20" alt="">Start</a><a href="{% if planner %}{% url 'demand' %}{% else %}{% url 'availability' %}{% endif %}"><img src="{% static 'planning/icons/ae962.svg' %}" width="20" height="20" alt="">{% if planner %}Bedarf{% else %}Verfügbarkeit{% endif %}</a>{% if planner %}<a href="{% url 'plan' %}?month={{ month_value }}">Schichtplan</a>{% else %}<a href="{% url 'employee_plan' %}?month={{ month_value }}">Schichtplan</a>{% endif %}</nav>{% endif %}
