@@ -1,6 +1,6 @@
 # Ergebnisse Akzeptanztests mit Nutzenden – Durchgang P5
 
-Erfasst von: Muhammed Asif Shahul Hameed (Anforderungen) · QS: Anil Duth · Stand: 23.11.2026 · Testplan: `testplan_nutzertests.md` · Testfälle: TC-M-01 bis TC-M-05 (`testfaelle.md`, Abschnitt 5)
+Erfasst von: Muhammed Asif Shahul Hameed (Anforderungen) · QS: Anil Duth · Stand: 03.12.2026 (Nachtrag M2) · Testplan: `testplan_nutzertests.md` · Testfälle: TC-M-01 bis TC-M-05 (`testfaelle.md`, Abschnitt 5)
 
 Umgesetzt wurde das Feedback aus P4: Statt Fragebögen zu Screenshots haben reale Planerinnen, Planer und Mitarbeitende konkrete Aufgaben in der Online-Demo gelöst. Dieses Dokument enthält ausschließlich die tatsächlich zurückgemeldeten Werte; Abweichungen vom Testplan und ein Fehler in der Durchführung sind in Abschnitt 5 offen dokumentiert.
 
@@ -56,12 +56,24 @@ Dauer aus den eingetragenen Uhrzeiten (Ende − Beginn); SEQ = Single Ease Quest
 
 ## 5 Abweichungen und Fehler in der Durchführung
 
-**M2 (TC-M-02) nicht auswertbar.** Die drei Mitarbeitenden-Bögen enthielten im ersten Durchgang wörtlich identische Antworten (gleiche Tage, gleiche Schreibweise), obwohl zwei verschiedene Konten mit unterschiedlichen Schichten verwendet wurden. Eine telefonische Nachfrage am 23.11.2026 ergab, dass die Antworten aus der Erinnerung gegeben und von der betreuenden Person eingetragen wurden, nicht durch Nachsehen in der App. Damit prüfen sie die Aufgabe „Schichtplan in der App finden“ nicht; zudem können NT-M2 und NT-M3 mit demselben Konto nicht zwei verschiedene richtige Antworten haben. Beide Durchgänge werden deshalb nicht gewertet. M2 wird mit Screenshot als Nachweis wiederholt; NT-M3 erhält dafür ein eigenes Konto (lea.meyer). Ergebnis: Nachtrag in Abschnitt 6 bzw. vollständige Wiederholung im Nutzertest P6.
+**M2 (TC-M-02) nicht auswertbar.** Die drei Mitarbeitenden-Bögen enthielten im ersten Durchgang wörtlich identische Antworten (gleiche Tage, gleiche Schreibweise), obwohl zwei verschiedene Konten mit unterschiedlichen Schichten verwendet wurden. Eine telefonische Nachfrage am 23.11.2026 ergab, dass die Antworten aus der Erinnerung gegeben und von der betreuenden Person eingetragen wurden, nicht durch Nachsehen in der App. Damit prüfen sie die Aufgabe „Schichtplan in der App finden“ nicht; zudem können NT-M2 und NT-M3 mit demselben Konto nicht zwei verschiedene richtige Antworten haben. Beide Durchgänge werden deshalb nicht gewertet. M2 wird mit Screenshot als Nachweis wiederholt; NT-M3 erhält dafür ein eigenes Konto (ursprünglich lea.meyer vorgesehen, tatsächlich lina.schulz, siehe Abschnitt 6). Ergebnis: Nachtrag in Abschnitt 6 bzw. vollständige Wiederholung im Nutzertest P6.
 
 **Gemeinsamer Testmonat.** NT-P2 und NT-P3 haben im selben Monat (Januar 2027) und mit demselben Konto gearbeitet, ebenso NT-M2 und NT-M3. Wer später testete, fand bereits eingetragenen Bedarf bzw. einen erzeugten Plan vor. Die kurzen Zeiten von NT-P3 (25 min insgesamt) sind daher nur eingeschränkt mit NT-P1 und NT-P2 vergleichbar.
 
 **Konsequenz für P6:** Jede Testperson erhält ein eigenes Konto und einen eigenen Monat bzw. eigenen Testbetrieb (seit PR #46 möglich); die Betreuung gibt keine Beispielantworten vor; Antworten zu Wissensfragen werden per Screenshot belegt.
 
-## 6 Nachtrag M2 (Wiederholung)
+## 6 Nachtrag M2 (Wiederholung am 03.12.2026)
 
-Die Wiederholung von M2 mit Screenshot als Nachweis wurde am 23.11.2026 angefragt; bis zur Präsentation P5 lagen keine Screenshots vor. **M2 bleibt für P5 nicht auswertbar.** Die Aufgabe wird im vollständigen Nutzertest zu P6 (02.12.2026) erneut durchgeführt – mit eigenem Konto je Person, ohne Beispielantworten und mit Screenshot als Beleg (Abschnitt 5).
+Die Wiederholung von M2 mit Screenshot als Nachweis wurde am 23.11.2026 angefragt; bis zur Präsentation P5 lagen keine Ergebnisse vor, M2 blieb für P5 deshalb nicht auswertbar. Am 03.12.2026 haben dieselben drei Mitarbeitenden die Aufgabe mit einem eigenen Aufgabenblatt („Aufgabenblatt M2 Wiederholung“) erneut gelöst: nur M2, ein eigenes Konto je Person, keine Beispielantworten, Bearbeitung auf dem eigenen Smartphone. Für NT-M3 wurde statt lea.meyer das Konto lina.schulz verwendet, weil lea.meyer im November 2026 genau denselben Plan wie tom.weber hat und damit wieder identische Antworten entstanden wären. Die Bögen haben die Testpersonen selbst ausgefüllt.
+
+Geprüft wurde gegen den veröffentlichten Novemberplan (Woche 09.–14.11.2026, Früh 08–14, Tag 10–16, Spät 14–20 Uhr), den die Demo nach `seed_demo` und `prepare_usertests` enthält. Das Team hat die Lösung vor dem Versand festgehalten; die Testpersonen kannten sie nicht.
+
+| Kennung | FB-Nr. | Konto | Richtige Tage (Schicht und Uhrzeit) | Dauer | SEQ | Gefunden unter | Gerät (Angabe) |
+|---|---|---|---|---|---|---|---|
+| NT-M1 | FB-17 | mia.hansen | 6 von 6 | 3 min (14:52–14:55) | 7 | „Meine Schichten“ | iPhone, Safari |
+| NT-M2 | FB-19 | tom.weber | 6 von 6 (inkl. 2 freie Tage) | 2 min (13:25–13:27) | 7 | „Meine Schichten“ | iPhone, Chrome |
+| NT-M3 | FB-21 | lina.schulz | 6 von 6 (inkl. 2 freie Tage) | 4 min (15:05–15:09) | 7 | „Meine Schichten“ | „Android, Safari“ |
+
+**Ergebnis: TC-M-02 bestanden (3 von 3).** Alle drei Personen haben ihre Schichten in der Ansicht „Meine Schichten“ gefunden und jeden Tag einschließlich der freien Tage richtig benannt; die Aufgabe dauerte zwei bis vier Minuten und wurde durchgehend als sehr leicht bewertet (SEQ 7). Damit ist auch die Smartphone-Nutzung (QR-02) für diesen Ablauf in der Praxis bestätigt. Als „unklar oder störend“ nannte keine Person etwas. Konsequenzen für das Produkt ergeben sich daraus nicht; die Ansicht „Meine Schichten“ bleibt unverändert.
+
+**Einschränkungen.** Trotz Aufforderung wurde **kein Screenshot** eingereicht; der vorgesehene Nachweis fehlt also. Dass die Antworten aus der App stammen, stützt sich deshalb auf den Abgleich mit dem veröffentlichten Plan: Drei unterschiedliche Pläne wurden jeweils vollständig richtig wiedergegeben, und das Konto lina.schulz war vorher keiner Testperson bekannt, sodass diese Antwort nur aus der App kommen kann. Die freien Antworten der drei Bögen sind wortgleich („Unter meine Schichten!“, „nichts“); sie werden so übernommen, wie sie eingetragen wurden. Die Geräteangabe „Android und Safari“ von NT-M3 ist nicht plausibel, weil Safari nicht für Android verfügbar ist; vermutlich wurde ein anderer Browser verwendet. NT-M2 nannte in P5 Safari, jetzt Chrome. **Konsequenz für den Nutzertest P6:** Der Screenshot wird auf dem Aufgabenblatt als Pflichtfeld gekennzeichnet, und die betreuende Person nimmt einen Bogen erst mit Screenshot entgegen.

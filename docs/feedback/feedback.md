@@ -16,6 +16,7 @@ pseudonymisiert; Namen und Betriebe werden nicht genannt.
 | 2 – Prototyp | 26.10.2026 | erster lauffähiger Prototyp (MVP) | Fragebogen mit vier Screenshots | FB-08 bis FB-11 |
 | 3 – Sprint-1-Inkrement | 09.11.2026 | Abgabefrist, Mitarbeiteranlage, ArbZG, Feiertage/Sonntage, manuelle Korrektur | Fragebogen mit Mehrfachauswahl (Planer 8, Mitarbeitende 6 Fragen) | FB-12 bis FB-15 |
 | 4 – Aufgabenbasierter Nutzertest | 20.–23.11.2026 | vollständiger Monatsablauf in der Online-Demo (Feedback aus P4) | unmoderierter Test mit Aufgabenblatt: Zeit, Erfolg, SEQ je Aufgabe, UMUX-LITE | FB-16 bis FB-21 |
+| 4 – Nachtrag M2 | 03.12.2026 | Aufgabe M2 „eigenen Schichtplan finden“ (Wiederholung) | unmoderierter Test mit Aufgabenblatt, eigenes Konto je Person: Erfolg, Zeit, SEQ | Nachtrag zu FB-17, FB-19, FB-21 |
 
 In Runde 2 bis 4 wurden bewusst **dieselben Personen** befragt (in Runde 4 ergänzt um einen Betrieb aus der Dienstleistung), damit sich Aussagen über
 die Zeit vergleichen lassen. Ausgewertet wird je Frage und Gruppe durch Auszählen
@@ -125,6 +126,15 @@ Umsetzung des Feedbacks aus P4 (Prof. Petersen: Feedback künftig über Aufgaben
 | Einfach zu benutzen (1–7) | 6 / 6 | 5 / 5 | 5 / 6 | Ø 5,5 | Ziel ≥ 5 erfüllt |
 | Was fehlt für den Einsatz? | „nichts“ / „nichts“ | „nichts Wesentliches“ / „nichts“ | Praxistest / Kalender | – | K5, K6 |
 
+**Nachtrag M2 (03.12.2026, dieselben Mitarbeitenden).** Im ersten Durchgang war M2 nicht auswertbar, weil die Antworten aus der Erinnerung kamen (`ergebnisse_p5.md`, Abschnitt 5). In der Wiederholung mit eigenem Konto je Person und ohne Beispielantworten lösten alle drei die Aufgabe vollständig richtig.
+
+| Aussage / Messung | FB-17 | FB-19 | FB-21 | Ergebnis | Konsequenz |
+|---|---|---|---|---|---|
+| Eigene Schichten 09.–14.11. richtig benannt | 6 von 6 Tagen | 6 von 6 Tagen | 6 von 6 Tagen | 3 von 3, TC-M-02 bestanden | Ansicht „Meine Schichten“ bleibt unverändert |
+| Dauer / SEQ (1–7) | 3 min / 7 | 2 min / 7 | 4 min / 7 | sehr leicht | – |
+| Was war unklar? | „nichts“ | „nichts“ | „nichts“ | – | – |
+| Screenshot als Nachweis | fehlt | fehlt | fehlt | 0 von 3 | P6: Screenshot als Pflichtfeld, Bogen nur mit Screenshot annehmen |
+
 ## 4 Entscheidungen des Product Owners
 
 **E-01 Manuelle Korrektur bei Regelverstoß (09.11.2026, FB-12 vs. FB-14)**
@@ -160,6 +170,7 @@ K1–K3 werden vor P6 umgesetzt (#50, #51, #52), weil sie die Erstnutzung erleic
 | FB-13, FB-15 | REQ-24, REQ-25 | – | Backlog |
 | FB-16, FB-18 bis FB-20 | K1–K3 (#50–#52), QR-06 | geplant vor P6 | Neumessung TC-M-03 bis TC-M-05 in P6 |
 | FB-21 | REQ-26 (#53) | – | Backlog |
+| FB-17, FB-19, FB-21 (Nachtrag M2) | REQ-10, REQ-15, QR-02 | – (keine Änderung nötig) | TC-M-02 bestanden; Unit-Tests TC-U-107 bis TC-U-114 (`published_timetable`) |
 
 Die vollständige Liste aller Anforderungen mit Quellen steht im Anforderungsdokument
 (Abschnitt 10, Rückverfolgbarkeit).
