@@ -1,6 +1,6 @@
 # Testfallkatalog ShiftPlanner
 
-Verantwortlich: Anil Duth (Qualitätssicherung); ab 23.11.2026 vertretungsweise Muhammed Asif Shahul Hameed · Stand: 03.12.2026 · Version 1.3 (Unit-Tests TC-U-21 bis TC-U-125 nach Feedback P5) · Grundlage: `testkonzept.md`
+Verantwortlich: Anil Duth (Qualitätssicherung); ab 23.11.2026 vertretungsweise Muhammed Asif Shahul Hameed · Stand: 03.12.2026 · Version 1.4 (Tests aus PR #76, #81/#82, #83, #84 ergänzt) · Grundlage: `testkonzept.md`
 
 Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick in den Code verstehen und wiederholen können: geprüfte Anforderung, Eingabe, erwartetes Ergebnis (Testorakel) und das Verfahren, mit dem er abgeleitet wurde. Die Vorbedingungen und Testdaten sind je Gruppe einmal angegeben, weil alle Testfälle einer Gruppe denselben Ausgangszustand verwenden. Die Ergebnisse der einzelnen Läufe (bestanden/fehlgeschlagen, Datum, CI-Lauf) stehen nicht hier, sondern im jeweiligen Testbericht (`teststand_*.md`), der über die Testfall-ID auf diesen Katalog verweist.
 
@@ -15,13 +15,13 @@ Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick 
 | Stufe | Automatisiert | Geplant bis P6 | Ort |
 |---|---|---|---|
 | Unit (TC-U) | 125 | – | `apps/planning/tests.py` (6), `tests/unit/` (119) |
-| Komponente (TC-K) | 114 | – | `apps/planning/tests.py` (100), `apps/planning/test_companies.py` (14) |
-| Akzeptanz automatisiert (TC-A) | 43 | – | `tests/acceptance/test_akzeptanz.py` (alle bestanden) |
-| Oberfläche (TC-UI) | 11 | – | `tests/ui/test_browser.py` |
-| Akzeptanz mit Nutzenden (TC-M) | – | 5 Aufgaben × 6 Personen | `docs/testing/nutzertests/` |
-| **Summe automatisiert** | **293** | | |
+| Komponente (TC-K) | 118 | – | `apps/planning/tests.py` (104), `apps/planning/test_companies.py` (14) |
+| Akzeptanz automatisiert (TC-A) | 48 | – | `tests/acceptance/test_akzeptanz.py` (43), `tests/acceptance/test_next_steps.py` (5) |
+| Oberfläche (TC-UI) | 13 | – | `tests/ui/test_browser.py` (11), `tests/ui/test_week_navigation.py` (2) |
+| Akzeptanz mit Nutzenden (TC-M) | – | 4 Aufgaben × 6 Personen (P6) | `docs/testing/nutzertests/` |
+| **Summe automatisiert** | **304** | | |
 
-Seit P6 ist die Unit-Ebene die zahlenmäßig größte Teststufe (Testpyramide, `testkonzept.md` Abschnitt 2): 125 Unit-Tests gegenüber 114 Komponenten-, 43 Akzeptanz- und 11 Oberflächentests.
+Seit P6 ist die Unit-Ebene die zahlenmäßig größte Teststufe (Testpyramide, `testkonzept.md` Abschnitt 2): 125 Unit-Tests gegenüber 118 Komponenten-, 48 Akzeptanz- und 13 Oberflächentests.
 
 ## Rückverfolgbarkeit Anforderung → Testfälle
 
@@ -228,6 +228,7 @@ Nach dem Feedback zu P5 hat jede öffentliche Methode aus `rules.py`, `services.
 | TC-K-16 | Ungültiger Monat bzw. ungültige Woche | REQ-04 | `/?month=oops`, `/bedarf/?week=oops` | 400 bzw. 200 mit Standardwoche | ÄK | `test_bad_month_and_week_are_handled` |
 | TC-K-17 | Schichtvorlage mit Ende vor Beginn wird abgelehnt | REQ-03 | Vorlage 20:00–08:00 | Vorlage wird nicht gespeichert | ÄK | `test_template_duration_validation` |
 | TC-K-18 | Qualifikation zuweisen und Urlaub berücksichtigen | REQ-14 | Qualifikation „Lager“ an Lea; Urlaub 2.–7.11.; Plan erzeugen | Lea hat „Lager“; keine Schicht für Lea vom 2. bis 7.11. | AB | `test_qualification_assignment_and_vacation` |
+| TC-K-114 | Aktueller Monat und aktuelle Woche vorausgewählt, Blättern über den Jahreswechsel (K1, PR #76) | K1 (#50), REQ-04 | Datum 01.01.2027; `/bedarf/` ohne Parameter, danach Woche 1 und Woche 4 | Monat 2027-01, KW 53 vorausgewählt, kein Vorgänger, Link auf KW 1; KW 1 verlinkt zurück auf KW 53; KW 4 ohne Nachfolger; Badge „Demo“ | GW | `test_current_month_and_week_navigation_at_year_boundary` |
 
 ### 2.2 Abgabefrist (`DeadlineTests`)
 
@@ -353,6 +354,10 @@ Nach dem Feedback zu P5 hat jede öffentliche Methode aus `rules.py`, `services.
 | TC-K-84 | Bestehende Eingaben werden nie überschrieben oder neu geöffnet | Testplan TC-M | Dezember ohne Frist mit Verfügbarkeiten, Kommando | Frist bleibt leer; Verfügbarkeiten unverändert | ZB | `test_existing_input_is_never_overwritten_or_reopened` |
 | TC-K-85 | Vorhandener Novemberentwurf wird ohne Neuerzeugung veröffentlicht | REQ-15 | Veröffentlichung löschen, Entwurf ändern, Kommando | veröffentlichte Positionen = geänderter Entwurf; Abgaben unverändert | ZB | `test_existing_november_draft_is_published_without_regeneration` |
 | TC-K-86 | Kommando außerhalb des Demo-Modus gesperrt | RB-02 | Debug und Demo aus | `CommandError` | SI | `test_preparation_is_blocked_outside_demo_mode` |
+| TC-K-115 | Testmonate P6 offen, je eine Testperson ohne Abgabe (PR #83) | Testplan P6 | Kommando ausführen | Februar, März, April 2027: Frist 08.12.2026; alle Slots Bedarf 0; Mia, Tom bzw. Lina nicht abgegeben und ohne Verfügbarkeiten; je 11 Abgaben | AB | `test_p6_test_months_open_with_own_tester` |
+| TC-K-116 | Lückenschichten P6 für niemanden verfügbar | REQ-09, Testplan P6 | Kommando ausführen | Spätschicht 12.02., 12.03. und 16.04.2027 ohne Verfügbarkeit mit Priorität > 0 | ÄK | `test_p6_gap_shifts_have_no_availability` |
+| TC-K-117 | Planungskonten planung1–3 im Demobetrieb | REQ-01, REQ-02 (ABW-03), Testplan P6 | Kommando; Anmeldung je Konto; `/bedarf/?month=2027-02` | Gruppe „Planung“; gleicher Betrieb wie Nora; Anmeldung gelingt; HTTP 200 | SI | `test_p6_planner_accounts_belong_to_demo_company` |
+| TC-K-118 | Neustart setzt Kennwörter nicht zurück | Testplan P6 | Kennwort von planung1 ändern, Kommando erneut | geändertes Kennwort gilt weiter | ZB | `test_p6_rerun_keeps_planner_passwords` |
 
 ### 2.10 Betriebstrennung (`CompanyIsolationTests`, `CompanyMigrationTests`, PR #46)
 
@@ -451,6 +456,18 @@ Abgedeckt sind alle 37 Akzeptanzkriterien der umgesetzten Anforderungen REQ-01 b
 
 **Anmerkungen:** REQ-10 AK 3 verlangt „keine Bearbeitungsfunktion im MVP“; dieser Teil ist durch REQ-11 (manuelle Korrektur, Sprint 1) überholt und wird im Anforderungsdokument angepasst – geprüft wird nur der weiterhin gültige Teil (kein Zugriff für Mitarbeitende). REQ-15 AK 1 wurde in zwei Tests geteilt, weil das Kriterium zwei unabhängige Bedingungen enthält; Teil 2 (Hinweis bei weniger als 14 Tagen Vorlauf) war zunächst nicht umgesetzt und als erwarteter Fehlschlag markiert (Defekt DEF-02); seit PR #66 ist der Test grün.
 
+### 3.1 Ergänzt für P6: Konsequenzen aus dem Nutzertest P5 (`tests/acceptance/test_next_steps.py`, Klasse `NextStepsTests`, PR #81/#82 und #84)
+
+**Vorbedingung:** Demobetrieb aus `seed_demo`; Datum 20.10.2026; Nora Krüger angemeldet, sofern nicht anders angegeben. Grundlage sind die Konsequenzen K2 und K3 aus `nutzertests/ergebnisse_p5.md`, Abschnitt 4.
+
+| ID | Kriterium | Gegeben | Wenn | Dann (Orakel) | Umsetzung |
+|---|---|---|---|---|---|
+| TC-A-K2-1 | K2 (#51): Schritte zeigen den Fortschritt | ein Monat ohne gespeicherten Bedarf | Bedarf gespeichert, Plan erzeugt, veröffentlicht und danach eine Eingabe geändert wird | stehen die vier Schritte zuerst auf „Offen“, danach Bedarf und Plan auf „Erledigt“, nach dem Veröffentlichen auch Schritt 4; nach der Änderung wieder „Offen“ | `test_planner_steps_follow_plan_and_publication` |
+| TC-A-K2-2 | K2 (#51): direkter Einstieg für Mitarbeitende | eine Mitarbeiterin (Ben) mit offener Eingabephase | sie die Startseite öffnet | sieht sie den Button „Verfügbarkeiten eingeben“ mit Link auf ihre Eingabe | `test_employee_open_period_has_direct_entry` |
+| TC-A-K2-3 | K2 (#51) und REQ-09: Unbesetzte blockieren nicht | ein erzeugter Plan mit unbesetzten Positionen | die Planerin die Startseite öffnet und danach veröffentlicht | zeigt Schritt 3 „N unbesetzt“, der nächste Schritt ist „Schichtplan veröffentlichen“; nach dem Veröffentlichen gibt es keinen offenen Schritt mehr, die Anzahl bleibt sichtbar | `test_unfilled_positions_do_not_block_publication` |
+| TC-A-K2-4 | K2 (#51): ohne Plan kein Sprung zum Veröffentlichen | ein Monat ohne Plan | die Planerin die Startseite öffnet | zeigt Schritt 3 „Ausstehend“, der nächste Schritt ist „Schichtplan erzeugen“ | `test_no_plan_does_not_send_planner_to_publication` |
+| TC-A-K3-1 | K3 (#52): Hinweis zur Mindestqualifikation | das Bedarfsformular | die Planerin es öffnet | erklärt ein Hinweis Gesamtzahl und Mix am Beispiel „davon mindestens 1 mit Kassenqualifikation“ | `test_demand_explains_minimum_qualification` |
+
 ---
 
 ## 4 Oberflächentests im Browser (TC-UI)
@@ -469,6 +486,9 @@ Abgedeckt sind alle 37 Akzeptanzkriterien der umgesetzten Anforderungen REQ-01 b
 | TC-UI-08 | Fremde und Planungsdaten liefern 403 | QR-03, RB-02 | Lea ruft `/bedarf/` und Bens Verfügbarkeiten auf | HTTP 403, Überschrift „Kein Zugriff“, „Ben Fischer“ nicht sichtbar | SI | `test_employee_privacy_returns_403` |
 | TC-UI-09 | Leeres Testunternehmen isoliert | REQ-02 (ABW-03), QR-03 AK 2, QR-02 | planer1 meldet sich an, öffnet Mitarbeitende, legt Vorlage an; Nora und planer2 prüfen ihre Vorlagen | „TESTUNTERNEHMEN 1“; kein „Lea Meyer“; neue Vorlage nur in Testunternehmen 1 sichtbar; kein Überlauf | SI | `test_empty_company_login_and_setup_are_isolated` |
 | TC-UI-10 | Vorbereitete Folgemonate erlauben 10 Eingaben | REQ-06, REQ-07, QR-05 | Testperson öffnet Dezember bzw. Januar, füllt ≥ 10 Felder, speichert Entwurf, gibt ab | Felder aktiv; „Entwurf gespeichert“; „Alles abgegeben“; kein Überlauf | AB | `test_prepared_future_months_allow_ten_availability_entries` |
+| TC-UI-11 | Wochensteuerung einheitlich hoch und blätterbar (K1, PR #76) | K1 (#50), QR-02 | Nora öffnet „Personalbedarf“ bei 1440 px und 360 px, vergleicht die Höhen, klickt „Nächste Woche“ | Auswahlliste, „Anzeigen“, „Vorherige Woche“, „Aktuelle Woche“, „Nächste Woche“ gleich hoch; Woche wechselt von KW 43 auf KW 44 | AB | `test_browser.py` · `test_week_controls_match_height_and_navigate` |
+| TC-UI-12 | Wochenwechsel warnt vor ungespeicherten Eingaben (K1, PR #81/#82) | K1 (#50) | Bedarf November KW 45: ein Feld auf 2 ändern, KW 46 wählen, Dialog abbrechen; erneut wählen, Dialog bestätigen | nach Abbruch bleibt KW 45 mit Wert 2; nach Bestätigung lädt KW 46 ohne Klick auf „Anzeigen“ | ZB | `test_week_navigation.py` · `test_change_week_warns_about_unsaved_data` |
+| TC-UI-13 | Wochenauswahl ohne JavaScript | K1 (#50), Barrierefreiheit | JavaScript aus; KW 46 wählen, „Anzeigen“ klicken | Seite lädt KW 46 | ÄK | `test_week_navigation.py` · `test_select_and_submit_without_javascript` |
 
 ---
 
