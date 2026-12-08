@@ -1529,3 +1529,28 @@ class ErrorPathTests(TestCase):
         Slot.objects.filter(pk=need.slot_id).update(total=1)
         with self.assertRaisesMessage(ValueError, 'Besetzungsmix übersteigt'):
             generate_plan(self.month)
+
+    def test_plan_template_uses_singular_for_one_unfilled_position(self):
+        from django.template.loader import render_to_string
+
+        for count, expected in [(0, '0 Positionen'), (1, '1 Position<'), (2, '2 Positionen')]:
+            html = render_to_string(
+                'planning/plan.html',
+                {
+                    'month_label': 'Nov 2026',
+                    'month_value': '2026-11',
+                    'month_tabs': [],
+                    'plan': object(),
+                    'assigned': 1,
+                    'total': count + 1,
+                    'unfilled_count': count,
+                    'preferred': 0,
+                    'week': 1,
+                    'days': [],
+                    'plan_rows': [],
+                    'publication': None,
+                    'unpublished_changes': False,
+                    'stale': False,
+                },
+            )
+            self.assertIn(expected, html)
