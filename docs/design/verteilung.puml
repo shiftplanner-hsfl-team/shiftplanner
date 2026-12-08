@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FEFEFE
+skinparam nodeBackgroundColor #E3F2FD
+skinparam nodeBorderColor #1976D2
+skinparam artifactBackgroundColor #FFFFFF
+skinparam databaseBackgroundColor #FFF8E1
+skinparam databaseBorderColor #F57C00
+
+title ShiftPlanner – Verteilungsdiagramm Online-Demo (Stand 03.12.2026)
+
+node "Endgerät (Smartphone, Laptop)" as client {
+  artifact "Webbrowser\n(Chrome, Safari)" as browser
+}
+
+node "GitHub (Organisation shiftplanner-hsfl-team)" as github {
+  artifact "Repository shiftplanner\nBranch main" as repo
+  artifact "GitHub Actions (CI)\nRuff, Unit, Komponente, Akzeptanz,\nSQLite + PostgreSQL 18, Chromium" as ci
+}
+
+node "Render Web Service\nshiftplanner-demo (Free, Frankfurt)" as web {
+  artifact "Gunicorn (WSGI-Server)" as gunicorn
+  artifact "Django-Anwendung shiftplanner\n(App apps.planning)" as django
+  artifact "WhiteNoise\n(statische Dateien)" as whitenoise
+  artifact "Startbefehl: migrate → seed_demo\n→ prepare_usertests → gunicorn" as start
+}
+
+node "Render PostgreSQL\nshiftplanner-demo-db (Free, 1 GB)" as dbnode {
+  database "Datenbank shiftplanner" as db
+}
+
+browser --> gunicorn : HTTPS
+gunicorn --> django : WSGI
+django --> whitenoise : CSS, JavaScript, Schriften
+django --> db : SQL über DATABASE_URL\n(psycopg)
+repo --> ci : jeder Push / Pull Request
+repo --> web : Deploy des Branches main\n(render.yaml)
+
+note bottom of dbnode
+  Kostenlose Render-Datenbank: läuft 30 Tage nach
+  Erstellung ab (danach 14 Tage Frist bis zur Löschung).
+  Demodaten werden beim Start idempotent neu angelegt.
+end note
+
+note right of client
+  Lokale Entwicklung: Django-Entwicklungsserver
+  mit SQLite auf dem eigenen Rechner.
+end note
+@enduml
