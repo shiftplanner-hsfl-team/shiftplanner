@@ -1,6 +1,6 @@
 # Testbericht P6 – Nutzertests & Reifegrad
 
-Verantwortlich: Anil Duth (Qualitätssicherung) · Stand: 03.12.2026, 18:30 Uhr (Version 1; Abschnitt 5 wird am 08.12.2026 mit den Ergebnissen des Nutzertests ergänzt) · Grundlage: `testkonzept.md`, `testfaelle.md` (v1.4), `review_richtlinie.md`, `teststand_p5.md`
+Verantwortlich: Anil Duth (Qualitätssicherung) · Stand: 08.12.2026 (Version 2: Abschnitt 5.2 mit den Ergebnissen des Nutzertests P6, Defekte DEF-05 und DEF-06 ergänzt) · Grundlage: `testkonzept.md`, `testfaelle.md` (v1.4), `review_richtlinie.md`, `teststand_p5.md`
 
 Dieser Bericht fasst den Teststand zu P6 zusammen. Gegenüber P5 setzt er das Feedback von Prof. Petersen um, dass die Unit-Tests die zahlenmäßig größte Teststufe sein müssen, und dokumentiert die seit P5 umgesetzten Verbesserungen aus dem Nutzertest (K1–K3). Alle Zahlen stammen aus dem zitierten CI-Lauf, einer lokalen Gegenprobe mit demselben Commit bzw. den verlinkten Dokumenten.
 
@@ -46,6 +46,8 @@ Die Unit-Tests allein erreichen 54 % Anweisungsabdeckung. Das ist erwartet: Sie 
 | DEF-02 | Kein Hinweis bei Veröffentlichung < 14 Tage vor Planbeginn | Akzeptanztest TC-A-15-1b | mittel | behoben (PR #66) | #64 |
 | DEF-03 | UI-Test `test_mobile_360_and_keyboard_login` schlägt sporadisch fehl | CI (P4) | gering | offen, beobachtet; im Lauf 47161084652 bestanden | #39 |
 | **DEF-04** | Die neue Startseite („Nächste Schritte“, K2) wertete „Unbesetzte Schichten prüfen“ nur als erledigt, wenn **keine** Position unbesetzt war. Bei zulässigen unbesetzten Schichten (REQ-09) hätte der Button „Nächster Schritt“ die Planung dauerhaft zu den offenen Positionen statt zum Veröffentlichen geführt – im Nutzertest P6 genau in Aufgabe P3. | **Code-Review** zu PR #82 (03.12.2026, Asif) | mittel | **behoben** (PR #84, 03.12.2026) vor dem Deploy für den Nutzertest | Review-Kommentar #82; Regressionsschutz TC-A-K2-3, TC-A-K2-4 |
+| **DEF-05** | Monatsauswahl (`<input type="month">`) zeigt in Safari auf dem Mac keine Auswahl, nur ein Textfeld; der Monat muss im Format `JJJJ-MM` eingetippt werden | **Nutzertest P6** (NT-M3, NT-P3, 07.12.) | mittel | offen, Behebung vor P7 (E-05) | #88 |
+| **DEF-06** | Kachel „Unbesetzt“ zeigt „1 Positionen“ | Nutzertest P6 (Screenshots aller Planungspersonen) | gering | offen, Behebung vor P7 (E-05) | #89 |
 
 **Bedeutung von DEF-04:** Der Fehler wurde nicht durch einen Test, sondern durch ein Review nach der Prüfliste in `review_richtlinie.md` gefunden: Die Prüfung „Verhalten entspricht der Anforderung“ (REQ-09 erlaubt unbesetzte Schichten) deckte eine Lücke auf, die die vorhandenen Tests nicht abfragten. Er wurde am selben Tag behoben, mit zwei Akzeptanztests abgesichert und vor dem Deploy für den Nutzertest ausgeliefert. Das zeigt den Nutzen der seit P5 eingeführten Review-Richtlinie (`review_ergebnisse_p6.md`).
 
@@ -57,16 +59,19 @@ Aufgabe M2 „eigenen Schichtplan finden“ war in P5 nicht auswertbar. In der W
 
 ### 5.2 Nutzertest P6 (05.–07.12.2026)
 
-Durchführung nach `nutzertests/testplan_nutzertests.md` (v2.0): dieselben sechs Personen wie in P5, eigenes Konto und eigener Monat je Person, Screenshot als Pflicht. **Ergebnisse werden am 08.12.2026 eingetragen.**
+Durchführung nach `nutzertests/testplan_nutzertests.md` (v2.0) am 03. und 07.12.2026: dieselben sechs Personen wie in P5, eigenes Konto und eigener Monat je Person, Screenshot als Pflicht. Vollständige Auswertung mit Abweichungen in `nutzertests/ergebnisse_p6.md`.
 
 | Ergebnis | P5 | P6 | Ziel | bewertet |
 |---|---|---|---|---|
-| Aufgaben ohne Hilfe gelöst (P1–P3, M1) | 12 von 12 | _offen_ | alle | _offen_ |
-| QR-05: 10 Verfügbarkeiten in ≤ 5 min | 2 von 3 | _offen_ | alle | _offen_ |
-| QR-06: Monatsplanung P1–P3 in ≤ 30 min | 1 von 3 | _offen_ | alle | _offen_ |
-| Schwierigkeit je Aufgabe (SEQ, Median) | 5 | _offen_ | ≥ 5 | _offen_ |
-| UMUX-LITE „erfüllt Anforderungen“ / „einfach“ | 5,3 / 5,5 | _offen_ | ≥ 5 | _offen_ |
-| P4 Praxistest (K6): Plan so veröffentlichen? | – | _offen_ | dokumentiert | _offen_ |
+| Aufgaben ohne Hilfe gelöst (P1–P3, M1) | 12 von 12 | **12 von 12** | alle | **erfüllt** |
+| QR-05: 10 Verfügbarkeiten in ≤ 5 min | 2 von 3 | **1 von 3** (10 / 5 / 10 min) | alle | **nicht erfüllt** |
+| QR-06: Monatsplanung P1–P3 in ≤ 30 min | 1 von 3 | **2 von 3** (19 / 30 / 35 min) | alle | **teilweise**, deutlich verbessert |
+| Schwierigkeit je Aufgabe (SEQ, Median) | 5 | **6** | ≥ 5 | **erfüllt** |
+| UMUX-LITE „erfüllt Anforderungen“ / „einfach“ | 5,3 / 5,5 | **6,7 / 6,2** | ≥ 5 | **erfüllt** |
+| P4 Praxistest (K6): Plan so veröffentlichen? | – | **1 × ja, 2 × mit kleinen Änderungen** | dokumentiert | **erfüllt** |
+| Screenshots als Nachweis | 0 | **7 von 9** | alle | weitgehend |
+
+**Bewertung:** Die Verbesserungen K1–K3 sind wirksam: P1 (in P5 schwierigste Aufgabe) und P3 werden jetzt als leicht bewertet, QR-06 ist in zwei statt einem von drei Fällen erfüllt, und das Gesamturteil stieg deutlich. QR-05 wird verfehlt; eine eindeutig belegte Ursache ist DEF-05. Neue Befunde: zwei Defekte (DEF-05, DEF-06) und sechs Verbesserungsvorschläge (K7–K12), davon DEF-05, DEF-06 und K7 vor P7 umzusetzen (PO-Entscheidung E-05, `docs/feedback/feedback.md`). Einschränkungen: Bei NT-P2 zeigen die Screenshots ein anderes Konto als angegeben, bei NT-P3 fehlt der Screenshot nach P2, und bei Deichmann wurde der Plan vor der Abgabe der Mitarbeiterin erzeugt.
 
 ## 6 Statische Prüfungen
 
@@ -80,19 +85,20 @@ Durchführung nach `nutzertests/testplan_nutzertests.md` (v2.0): dieselben sechs
 
 | Endekriterium | Stand | erfüllt? |
 |---|---|---|
-| Alle Testfälle des Katalogs ausgeführt und dokumentiert | 304 automatisiert ausgeführt; TC-M-02 bestanden; TC-M P6 läuft bis 07.12. | weitgehend (TC-M P6 offen) |
+| Alle Testfälle des Katalogs ausgeführt und dokumentiert | 304 automatisiert ausgeführt; TC-M-01 bis TC-M-05 und K6 mit Nutzenden ausgeführt (12 von 12 gelöst) | **ja** |
 | Alle Akzeptanzkriterien der umgesetzten Anforderungen bestanden | 43 von 43 sowie 5 von 5 zu K2/K3 | **ja** |
 | Zweigabdeckung `planning` ≥ 90 % | 93,8 % | **ja** |
-| Kein offener Fehler „kritisch“ oder „hoch“ | DEF-01, DEF-02, DEF-04 behoben; offen nur DEF-03 (gering) | **ja** |
+| Kein offener Fehler „kritisch“ oder „hoch“ | DEF-01, DEF-02, DEF-04 behoben; offen DEF-03 (gering), DEF-05 (mittel), DEF-06 (gering) | **ja** |
 | Verbleibende Fehler mit Begründung dokumentiert | Abschnitt 4 | **ja** |
 
-**Gesamtbewertung:** Die Testpyramide hat jetzt die geforderte Form: Unit-Tests bilden mit 125 Testfällen die breiteste Stufe. Alle 304 automatisierten Tests sind auf beiden Datenbanken und im Browser grün, die Abdeckung liegt bei 97,7 % der Anweisungen und 93,8 % der Zweige. Der einzige neue Defekt wurde durch ein Review gefunden und vor dem Nutzertest behoben. Offen ist die Auswertung des Nutzertests P6, insbesondere ob QR-06 nach den Verbesserungen K1–K3 erfüllt wird.
+**Gesamtbewertung:** Die Testpyramide hat jetzt die geforderte Form: Unit-Tests bilden mit 125 Testfällen die breiteste Stufe. Alle 304 automatisierten Tests sind auf beiden Datenbanken und im Browser grün, die Abdeckung liegt bei 97,7 % der Anweisungen und 93,8 % der Zweige. Ein Defekt (DEF-04) wurde durch ein Review gefunden und vor dem Nutzertest behoben; der Nutzertest fand zwei weitere (DEF-05, DEF-06), die vor P7 behoben werden. Der Nutzertest P6 zeigt die Wirkung von K1–K3 (QR-06 2 von 3, SEQ-Median 6, UMUX-LITE 6,7 / 6,2); QR-05 bleibt verfehlt.
 
 ## 8 Nächste Schritte bis P7 (16.12.2026)
 
 | Nr. | Maßnahme | Verantwortlich | Termin |
 |---|---|---|---|
-| N1 | Ergebnisse Nutzertest P6 eintragen (Abschnitt 5.2), Konsequenzen als Issues | Anil, Asif | 08.12. |
+| N1 | Ergebnisse Nutzertest P6 eintragen (Abschnitt 5.2), Konsequenzen als Issues | Anil, Asif | erledigt 08.12. (#88–#93) |
+| N1a | DEF-05, DEF-06 und K7 beheben, mit Tests (E-05) | Bennet | vor P7 |
 | N2 | Render-Datenbank vor Ablauf erneuern bzw. umstellen (Ablauf ca. 30 Tage nach Erstellung) | Bennet | nach dem Nutzertest, vor P6 |
 | N3 | DEF-03 (instabiler UI-Test) analysieren und beheben oder begründet schließen | Anil, Bennet | bis 16.12. |
 | N4 | Review-Kennzahlen vor P7 erneut erheben | Anil | bis 16.12. |
