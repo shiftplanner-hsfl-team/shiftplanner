@@ -1,9 +1,11 @@
 # Feedback-Dokumentation ShiftPlanner
 
-Stand: 08.12.2026 · Verantwortlich: Anforderungen (Muhammed Asif Shahul Hameed)
+Stand: 11.12.2026 · Verantwortlich: Anforderungen (Muhammed Asif Shahul Hameed)
+
+Autoren: Muhammed Asif Shahul Hameed (55 %), Anil Duth (20 %), Mahdi Fazeli (15 %), Bennet Schalow (10 %)
 
 Dieses Dokument sammelt alle Rückmeldungen realer potenzieller Kundinnen und Kunden
-(Planer und Mitarbeitende im Einzelhandel und in der Gastronomie) und zeigt für jede
+(Planer und Mitarbeitende im Einzelhandel, in der Gastronomie und in einem Dienstleistungsbetrieb) und zeigt für jede
 Aussage, welche Konsequenz sie für das Produkt hatte – bis zur Umsetzung im Code
 (Rückverfolgbarkeit Feedback → Anforderung → Pull Request → Test). Alle Personen sind
 pseudonymisiert; Namen und Betriebe werden nicht genannt.
@@ -56,8 +58,9 @@ mit Begründung entschieden und hier festgehalten.
 | FB-26 | Planer 4 (wie FB-20) | Dienstleistung | Aufgabenbasierter Test (P1–P4) | 07.12.2026 | 45 min | Bennet |
 | FB-27 | Mitarbeiter 4 (wie FB-21) | Dienstleistung, Werkstudent | Aufgabenbasierter Test (M1) | 07.12.2026 | 10 min | Bennet |
 
-**Einschränkungen:** Die Planer kommen ausschließlich aus dem Einzelhandel; die meisten
-Rückmeldungen kamen als Fragebogen. Zu den Planerfragen der Runde 1 liegen keine
+**Einschränkungen:** Die Planer kommen überwiegend aus dem Einzelhandel; seit Runde 4 ist ein
+Dienstleistungsbetrieb beteiligt (FB-20, FB-26). Insgesamt wurden zehn Personen aus fünf Betrieben befragt,
+sieben davon mehrfach. Bis Runde 3 kamen die meisten Rückmeldungen als Fragebogen. Zu den Planerfragen der Runde 1 liegen keine
 Originalnotizen vor. Runde 3 hat nur zwei Planer – bei 1 : 1-Widersprüchen entscheidet
 der Product Owner (Abschnitt 4). In Runde 4 waren die Antworten zur Aufgabe M2 nicht auswertbar (aus der Erinnerung statt in der App, von der Betreuung eingetragen); zwei Betriebe nutzten denselben Demomonat. Details und Konsequenzen stehen in `docs/testing/nutzertests/ergebnisse_p5.md`, Abschnitt 5. In Runde 5 widersprechen sich bei einzelnen Personen Angabe und Screenshot (Konto von FB-24, Zeitangaben von FB-26); die Auswertung folgt dann dem Screenshot (`ergebnisse_p6.md`, Abschnitt 5).
 
@@ -196,7 +199,8 @@ DEF-05 (Monatsauswahl in Safari, #88), DEF-06 („1 Positionen“, #89) und K7 (
 | FB-01/02/06 | REQ-02 (ABW-02) | #30 | `EmployeeManagementTests` (5 Tests) |
 | FB-01/02/06, Feedback P2 | RB-01, RB-03 | #31 | `ArbZGRuleTests`, `ArbZGPlanningTests`, `HolidayCalendarTests` |
 | FB-08, FB-10 | REQ-22 | #32 | `OpeningDayTests` (4 Tests) |
-| FB-01/02/06, FB-12/14 | REQ-11 (+ E-01) | in Arbeit | folgt mit dem PR zu #2 |
+| FB-01/02/06, FB-12/14 | REQ-11 (+ E-01) | #41, #42 (DEF-01) | `ManualCorrectionTests`, Akzeptanztest `Req11CorrectionTests` |
+| FB-03/04/05/07 | REQ-15 (Veröffentlichung, Hinweis < 14 Tage) | #41, #66 (DEF-02) | `PublicationTests`, `PublicationLeadTimeTests`, Akzeptanztest `Req15PublicationTests` |
 | FB-13, FB-15 | REQ-24, REQ-25 | – | Backlog |
 | FB-16, FB-18 bis FB-20 | K1–K3 (#50–#52), QR-06 | #76, #81/#82, #84 | TC-K-114, TC-A-K2-1 bis TC-A-K2-4, TC-A-K3-1, TC-UI-11 bis TC-UI-13; Neumessung in P6: QR-06 2 von 3 (`ergebnisse_p6.md`) |
 | FB-21 | REQ-26 (#53) | – | Backlog |
