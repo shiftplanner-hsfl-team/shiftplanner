@@ -126,6 +126,24 @@ def parse_month(raw):
     return day
 
 
+def month_navigation(day):
+    """Erstellt Monatsauswahl und Nachbarmonate für DEF-05.
+
+    Args:
+        day: Datum im ausgewählten Monat innerhalb von 2020 bis 2100.
+
+    Returns:
+        Dictionary mit Monatsoptionen und optionalem vorherigem und nächstem Monat.
+    """
+    months = [date(year, month, 1) for year in range(2020, 2101) for month in range(1, 13)]
+    index = (day.year - 2020) * 12 + day.month - 1
+    return {
+        'month_options': [(month.strftime('%Y-%m'), month_label(month)) for month in months],
+        'previous_month': months[index - 1].strftime('%Y-%m') if index else None,
+        'next_month': months[index + 1].strftime('%Y-%m') if index + 1 < len(months) else None,
+    }
+
+
 def selected_week(request, weeks, default):
     """Bestimmt die angezeigte Kalenderwoche; ungültige Angaben fallen auf die Vorauswahl zurück.
 
@@ -174,6 +192,7 @@ def context(request):
     index = weeks.index(week)
     user = request.user
     return dict(
+        **month_navigation(day),
         month=month,
         company=company,
         month_value=raw,
