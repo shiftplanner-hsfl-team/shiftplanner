@@ -84,3 +84,5 @@
 .demand-columns .table-scroll{position:relative}
 #oeffnungstage fieldset{min-width:0}
 #oeffnungstage .inline{flex-wrap:wrap}
+
+.metric-link{color:inherit;text-decoration:none}.metric-link:hover{text-decoration:underline}
