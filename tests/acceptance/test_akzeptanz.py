@@ -490,6 +490,31 @@ class Req09UnfilledTests(AcceptanceBase):
         self.assertGreater(missing, 0)
         self.assertContains(nora.get('/plan/?month=2026-11'), f'{missing} Positionen')
 
+    def test_unfilled_tile_links_to_all_weeks_before_plan_table(self):
+        nora = self.planner()
+        plan = self.generate(nora)
+        missing = Assignment.objects.filter(plan=plan, employee__isnull=True)
+        later = missing.filter(date__gte=date(2026, 11, 9)).first()
+        self.assertIsNotNone(later)
+        missing.exclude(pk=later.pk).delete()
+
+        response = nora.get('/plan/?month=2026-11&week=45')
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        self.assertLess(
+            html.index('class="card metric sand metric-link"'), html.index('class="plan-table"')
+        )
+        self.assertIn('href="/plan/unbesetzt/?month=2026-11"', html)
+        self.assertIn('Die Liste zeigt alle Wochen.', html)
+        self.assertContains(
+            nora.get('/plan/unbesetzt/?month=2026-11'), later.date.strftime('%d.%m.')
+        )
+
+        missing.delete()
+        self.assertNotContains(
+            nora.get('/plan/?month=2026-11&week=45'), 'Die Liste zeigt alle Wochen.'
+        )
+
 
 @override_settings(PASSWORD_HASHERS=FAST, DEBUG=True, SHIFTPLANNER_TODAY=AFTER_DEADLINE)
 class Req10PlanViewTests(AcceptanceBase):

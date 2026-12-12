@@ -8,7 +8,7 @@ from django.core.management import call_command
 from django.test import override_settings
 from playwright.sync_api import expect, sync_playwright
 
-from apps.planning.models import Employee, Month, Submission
+from apps.planning.models import Assignment, Employee, Month, Submission
 from apps.planning.services import generate_plan
 
 
@@ -31,6 +31,7 @@ class BrowserTests(StaticLiveServerTestCase):
             'test_planner_can_remove_position_after_preview',
             'test_auto_fill_button_preserves_existing_plan',
             'test_publish_plan_and_switch_employee_visibility',
+            'test_unfilled_tile_reaches_list_on_mobile',
         ):
             Submission.objects.update(submitted=True)
             generate_plan(Month.objects.get())
@@ -186,6 +187,24 @@ class BrowserTests(StaticLiveServerTestCase):
         self.page.get_by_role('link', name='Unbesetzte Schichten ansehen', exact=True).click()
         expect(self.page.get_by_role('heading', name='Unbesetzte Schichten')).to_be_visible()
         expect(self.page.get_by_role('table')).to_contain_text('06.11.')
+
+    def test_unfilled_tile_reaches_list_on_mobile(self):
+        missing = Assignment.objects.filter(employee__isnull=True)
+        later = missing.filter(date__gte='2026-11-09').first()
+        self.assertIsNotNone(later)
+        missing.exclude(pk=later.pk).delete()
+        self.login('nora.krueger')
+        self.page.goto(self.live_server_url + '/plan/?month=2026-11&week=45')
+        tile = self.page.get_by_role('link', name='Unbesetzte Positionen anzeigen: 1')
+        expect(tile).to_be_in_viewport()
+        self.page.set_viewport_size({'width': 360, 'height': 900})
+        expect(tile).to_be_visible()
+        expect(self.page.get_by_role('status')).to_contain_text('Die Liste zeigt alle Wochen.')
+        self.assert_no_overflow()
+        tile.click()
+        self.page.wait_for_url('**/plan/unbesetzt/?month=2026-11')
+        expect(self.page.get_by_role('heading', name='Unbesetzte Schichten')).to_be_visible()
+        expect(self.page.get_by_role('table')).to_contain_text(later.date.strftime('%d.%m.'))
 
     def test_planner_can_remove_position_after_preview(self):
         self.login('nora.krueger')
