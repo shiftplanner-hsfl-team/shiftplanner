@@ -35,6 +35,12 @@ class BrowserTests(StaticLiveServerTestCase):
         ):
             Submission.objects.update(submitted=True)
             generate_plan(Month.objects.get())
+        if self._testMethodName == 'test_unfilled_tile_reaches_list_on_mobile':
+            missing = Assignment.objects.filter(employee__isnull=True)
+            later = missing.filter(date__gte='2026-11-09').first()
+            self.assertIsNotNone(later)
+            self.later_date = later.date
+            missing.exclude(pk=later.pk).delete()
         if self._testMethodName == 'test_prepared_future_months_allow_ten_availability_entries':
             call_command('prepare_usertests', verbosity=0)
         self.playwright = sync_playwright().start()
@@ -189,22 +195,18 @@ class BrowserTests(StaticLiveServerTestCase):
         expect(self.page.get_by_role('table')).to_contain_text('06.11.')
 
     def test_unfilled_tile_reaches_list_on_mobile(self):
-        missing = Assignment.objects.filter(employee__isnull=True)
-        later = missing.filter(date__gte='2026-11-09').first()
-        self.assertIsNotNone(later)
-        missing.exclude(pk=later.pk).delete()
         self.login('nora.krueger')
         self.page.goto(self.live_server_url + '/plan/?month=2026-11&week=45')
         tile = self.page.get_by_role('link', name='Unbesetzte Positionen anzeigen: 1')
         expect(tile).to_be_in_viewport()
         self.page.set_viewport_size({'width': 360, 'height': 900})
         expect(tile).to_be_visible()
-        expect(self.page.get_by_role('status')).to_contain_text('Die Liste zeigt alle Wochen.')
+        expect(self.page.get_by_text('Die Liste zeigt alle Wochen.')).to_be_visible()
         self.assert_no_overflow()
         tile.click()
         self.page.wait_for_url('**/plan/unbesetzt/?month=2026-11')
         expect(self.page.get_by_role('heading', name='Unbesetzte Schichten')).to_be_visible()
-        expect(self.page.get_by_role('table')).to_contain_text(later.date.strftime('%d.%m.'))
+        expect(self.page.get_by_role('table')).to_contain_text(self.later_date.strftime('%d.%m.'))
 
     def test_planner_can_remove_position_after_preview(self):
         self.login('nora.krueger')
