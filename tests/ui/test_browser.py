@@ -37,8 +37,12 @@ class BrowserTests(StaticLiveServerTestCase):
             generate_plan(Month.objects.get())
         if self._testMethodName == 'test_unfilled_tile_reaches_list_on_mobile':
             missing = Assignment.objects.filter(employee__isnull=True)
-            later = missing.filter(date__gte='2026-11-09').first()
+            later = Assignment.objects.filter(date__gte='2026-11-09').first()
             self.assertIsNotNone(later)
+            later.employee = None
+            later.employee_name = ''
+            later.priority = None
+            later.save(update_fields=['employee', 'employee_name', 'priority'])
             self.later_date = later.date
             missing.exclude(pk=later.pk).delete()
         if self._testMethodName == 'test_prepared_future_months_allow_ten_availability_entries':
