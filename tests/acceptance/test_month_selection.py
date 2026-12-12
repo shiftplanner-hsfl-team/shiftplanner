@@ -2,9 +2,10 @@
 
 from django.contrib.auth.models import User
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 
+@override_settings(DEBUG=True)
 class MonthSelectionTests(TestCase):
     @classmethod
     def setUpTestData(cls):
