@@ -12,6 +12,8 @@
 @media(max-width:700px){
 .desktop-only{display:none}
 .monthbar label:first-child{flex:1 0 140px}
+.month-navigation{display:flex;gap:8px;align-items:end}
+.month-navigation .button{min-width:44px;height:44px;padding:8px}
 .monthbar .week-field{flex:1 0 70px;min-width:0}
 .monthbar button{padding:9px 10px;font-size:12px}
 .monthbar input,.monthbar select{font-size:12px}

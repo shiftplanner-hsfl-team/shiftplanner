@@ -1,7 +1,5 @@
 <form method="get" class="monthbar">
-  <label>Planungsmonat
-    <input type="month" name="month" value="{{ month_value }}" min="2020-01" max="2100-12">
-  </label>
+  {% include 'planning/month_picker.html' %}
   <div class="week-field">
     <label for="planning-week">Woche</label>
     <select id="planning-week" name="week" data-auto-week>
