@@ -7,12 +7,18 @@ Oberfläche und Dokumentation sind auf Deutsch.
 Designgrundlage: [ShiftPlanner · Erstes Produktmockup](https://www.figma.com/design/S2McEv43f8NntGPuEdCjMR/ShiftPlanner--Erstes-Produktmockup).
 Fachliche Grundlage: bereitgestellte Projektzusammenfassung vom 25.10.2026.
 
+## Online-Demo
+
+Die öffentlich erreichbare Demo ist unter [shiftplanner-demo-93eu.onrender.com](https://shiftplanner-demo-93eu.onrender.com/) verfügbar. Die Anmeldung und die Demo-Zugänge stehen auch auf der Anmeldeseite unter **Demo-Zugänge**. Die Demo wird gemeinsam genutzt; bitte ausschließlich fiktive Daten eingeben.
+
 ## Lokal starten
 
 Voraussetzung: Python 3.12 oder neuer. SQLite ist enthalten.
 Kein Node.js, Cloudkonto oder KI-Schlüssel erforderlich.
 
 ```bash
+git clone https://github.com/shiftplanner-hsfl-team/shiftplanner.git
+cd shiftplanner
 python3 -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
@@ -38,7 +44,7 @@ Alle Daten bleiben lokal in der ignorierten Datei `db.sqlite3` gespeichert.
 ## Demo ausprobieren
 
 Alle Namen und Angaben in den Demodaten sind fiktiv. Das Passwort lautet für alle
-Demo-Zugänge **`ShiftDemo2026!`**. Nur lokal mit diesen Konten arbeiten.
+Demo-Zugänge **`ShiftDemo2026!`**. Diese Beispielzugänge sind für die öffentliche Demo und die lokale Demo vorgesehen; vorhandene Kennwörter werden beim erneuten Ausführen von `seed_demo` nicht zurückgesetzt.
 
 | Rolle | Anmeldung |
 |---|---|
@@ -129,7 +135,8 @@ ruff format --check .
 ruff check .
 python manage.py check
 python manage.py makemigrations --check --dry-run
-python manage.py test apps.planning
+python manage.py test tests.unit --verbosity 1
+python manage.py test apps.planning tests.unit tests.acceptance --verbosity 1
 python manage.py test tests.ui --verbosity 2
 ```
 
@@ -146,7 +153,8 @@ Die Voreinstellung ist ein lokaler Entwicklungsserver. Für eine spätere
 Bereitstellung: `DJANGO_DEBUG=0`, einen zufälligen `DJANGO_SECRET_KEY` und
 `DJANGO_ALLOWED_HOSTS` setzen, HTTPS und einen passenden WSGI-/ASGI-Server
 konfigurieren, statische Dateien mit `collectstatic` bereitstellen. Der
-Demo-Seed ist bei `DEBUG=0` gesperrt. Ein Produktivdeployment gehört nicht zu
+Demo-Seed ist bei `DEBUG=0` gesperrt, außer wenn der öffentliche Demo-Modus
+`SHIFTPLANNER_PUBLIC_DEMO=1` ausdrücklich aktiviert ist. Ein Produktivdeployment gehört nicht zu
 diesem Prototyp.
 
 Für weitere lokale Benutzer: `python manage.py createsuperuser`, dann `/admin/`.
