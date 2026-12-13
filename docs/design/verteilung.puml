@@ -7,7 +7,7 @@ skinparam artifactBackgroundColor #FFFFFF
 skinparam databaseBackgroundColor #FFF8E1
 skinparam databaseBorderColor #F57C00
 
-title ShiftPlanner – Verteilungsdiagramm Online-Demo (Stand 03.12.2026)
+title ShiftPlanner - Verteilungsdiagramm Online-Demo (Stand 13.12.2026)
 
 node "Endgerät (Smartphone, Laptop)" as client {
   artifact "Webbrowser\n(Chrome, Safari)" as browser
@@ -22,11 +22,11 @@ node "Render Web Service\nshiftplanner-demo (Free, Frankfurt)" as web {
   artifact "Gunicorn (WSGI-Server)" as gunicorn
   artifact "Django-Anwendung shiftplanner\n(App apps.planning)" as django
   artifact "WhiteNoise\n(statische Dateien)" as whitenoise
-  artifact "Startbefehl: migrate → seed_demo\n→ prepare_usertests → gunicorn" as start
+  artifact "Startbefehl: migrate -> seed_demo\n-> prepare_usertests -> gunicorn" as start
 }
 
-node "Render PostgreSQL\nshiftplanner-demo-db (Free, 1 GB)" as dbnode {
-  database "Datenbank shiftplanner" as db
+node "Supabase\nPostgreSQL (Free, Frankfurt)" as dbnode {
+  database "Datenbank shiftplanner\n(Session Pooler IPv4)" as db
 }
 
 browser --> gunicorn : HTTPS
@@ -37,9 +37,11 @@ repo --> ci : jeder Push / Pull Request
 repo --> web : Deploy des Branches main\n(render.yaml)
 
 note bottom of dbnode
-  Kostenlose Render-Datenbank: läuft 30 Tage nach
-  Erstellung ab (danach 14 Tage Frist bis zur Löschung).
-  Demodaten werden beim Start idempotent neu angelegt.
+  Wechsel von Render-PostgreSQL auf Supabase
+  wegen Ablauf der kostenlosen Render-DB (30 Tage
+  + 14 Tage Frist bis zur Löschung). DATABASE_URL
+  wird manuell gepflegt (PR #96 / Issue #105).
+  Free-Instanz pausiert nach 7 Tagen Inaktivität.
 end note
 
 note right of client
