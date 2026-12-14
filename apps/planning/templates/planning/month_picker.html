@@ -1,0 +1,11 @@
+<label for="planning-month">Planungsmonat
+  <select id="planning-month" name="month">
+    {% for value, label in month_options %}
+      <option value="{{ value }}"{% if value == month_value %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+</label>
+<nav class="month-navigation" aria-label="Monat wechseln">
+  {% if previous_month %}<a class="button secondary" href="?month={{ previous_month }}" aria-label="Vorheriger Monat">←</a>{% else %}<span class="button secondary" aria-disabled="true" aria-label="Vorheriger Monat">←</span>{% endif %}
+  {% if next_month %}<a class="button secondary" href="?month={{ next_month }}" aria-label="Nächster Monat">→</a>{% else %}<span class="button secondary" aria-disabled="true" aria-label="Nächster Monat">→</span>{% endif %}
+</nav>
