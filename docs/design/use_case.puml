@@ -1,6 +1,6 @@
 @startuml
 !pragma layout smetana
-title UML-Use-Case-Diagramm: ShiftPlanner (Stand 23.11.2026)
+title UML-Use-Case-Diagramm: ShiftPlanner (Stand 14.12.2026)
 left to right direction
 skinparam packageStyle rectangle
 

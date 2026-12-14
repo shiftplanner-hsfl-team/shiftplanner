@@ -1,6 +1,6 @@
 @startuml
 !pragma layout smetana
-title UML-Klassendiagramm: 17 Domänenklassen (Stand 23.11.2026, inkl. REQ-15 und Betriebstrennung)
+title UML-Klassendiagramm: 17 Domänenklassen (Stand 14.12.2026, inkl. REQ-15 und Betriebstrennung)
 
 skinparam classAttributeIconSize 0
 hide empty methods

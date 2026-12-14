@@ -1,13 +1,13 @@
 @startuml
-title Sequenzdiagramm: Plan erzeugen (UC-04, Stand 23.11.2026)
+title Sequenzdiagramm: Plan erzeugen (UC-04, Stand 14.12.2026)
 
 actor "Chef / Planung" as chef
 participant "Browser" as browser
 participant "Views\n(generate)" as views
-participant "Services\n(services.py)" as services
+participant "Services\n(services.py)" as services 
 participant "Regeln\n(rules.py)" as rules
 participant "Models\n(Django-ORM)" as models
-database "SQLite lokal / PostgreSQL" as db
+database "SQLite lokal / Supabase PostgreSQL" as db
 
 chef -> browser : Eingaben prüfen, Erzeugung auslösen
 browser -> views : POST /plan/erzeugen/\nmonth, optional confirm_incomplete=yes
@@ -23,7 +23,7 @@ else gültiger Zugriff
     with_context bestimmt den Monat im eigenen Betrieb,
     bereitet Slots vor und liefert die Vorschau des Abgabestands.
   end note
-  views -> services : generate_plan(month,\nallow_incomplete = confirm_incomplete == 'yes')
+  views -> services : generate_plan(month,\nallow_incomplete (bool))
   group atomare Datenbanktransaktion
     services -> models : Monat laden (select_for_update)
     models -> db : SELECT Monat\nZeilensperre auf PostgreSQL

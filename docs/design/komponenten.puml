@@ -6,7 +6,7 @@ skinparam componentBackgroundColor #E3F2FD
 skinparam componentBorderColor #1976D2
 skinparam componentFontColor #000000
 
-title ShiftPlanner – Komponentenübersicht (Stand 23.11.2026)
+title ShiftPlanner – Komponentenübersicht (Stand 14.12.2026)
 
 actor "Browser" as browser
 package "1. Darstellung" {
@@ -28,7 +28,7 @@ package "3. Fachlogik und Regeln" {
 }
 package "4. Persistenz" {
   [Models\n(models.py, Django-ORM)] as models
-  database "SQLite lokal\nPostgreSQL in Demo und CI" as db
+ database "SQLite lokal\nSupabase PostgreSQL in Demo und CI" as db
 }
 
 browser ..> urls : HTTP-Anfrage
