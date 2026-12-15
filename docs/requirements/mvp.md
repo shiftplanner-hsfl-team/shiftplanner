@@ -1,6 +1,6 @@
 # Umsetzungsstand und Rückverfolgbarkeit Anforderung → Code → Test
 
-Stand: 11.12.2026 (Sprint 3, vor P7). Grundlage: Anforderungsdokument, Abschlussversion zu P7
+Stand: 15.12.2026 (Abschluss, P7). Grundlage: Anforderungsdokument, Abschlussversion zu P7
 (REQ-01 bis REQ-26, QR-01 bis QR-07, RB-01 bis RB-04, UC-01 bis UC-07) und Feedback-Dokumentation
 (`docs/feedback/feedback.md`). Komponententests in `apps/planning/tests.py`, Unit-Tests in `tests/unit/`,
 Akzeptanztests je Anforderung in `tests/acceptance/test_akzeptanz.py`, Browser-Tests in `tests/ui/`.
@@ -21,7 +21,7 @@ Legende: ✅ umgesetzt und getestet · ⚪ Backlog (nicht umgesetzt) · Issue = 
 | REQ-06 | Verfügbarkeit mit Priorität 1–3 | ✅ | `views.availability`, `parse_priorities` | `Req06AvailabilityTests` | `WorkflowTests`, `ParsePrioritiesTests` | `test_mobile_save_submit_then_generate_month` | – | #1 |
 | REQ-07 | Entwurf und Abgabe, Sperre nach Frist | ✅ | `views.availability`, `services.input_open` | `Req07ChangeAvailabilityTests` | `WorkflowTests.test_draft_then_submit…`, `DeadlineTests.test_ak3_input_locked…` | `test_change_week_warns_about_unsaved_data` | – | #1, #29 |
 | REQ-08 | Plan automatisch erzeugen (P1 vor P2 vor P3, deterministisch) | ✅ | `services.generate_plan`, `match_positions`, `is_eligible` | `Req08GenerationTests` | `EngineTests`, `MatchingTests`, `FlowNetworkTests` | `test_mobile_save_submit_then_generate_month` | – | #1, #31 |
-| REQ-09 | Unbesetzte Schichten anzeigen | ✅ | `views.unfilled`, `plan_context`, `autofill.fill_slot` | `Req09UnfilledTests` | `EngineTests.test_qualification_and_unfilled…`, `CellSummaryTests` | `test_auto_fill_button_preserves_existing_plan` | #90 (K7) | #1, #41 |
+| REQ-09 | Unbesetzte Schichten anzeigen (inkl. K7, DEF-06) | ✅ | `views.unfilled`, `plan_context`, `autofill.fill_slot` | `Req09UnfilledTests`, `OneUnfilledPositionTests`, `test_unfilled_tile_links_to_all_weeks_before_plan_table` | `EngineTests.test_qualification_and_unfilled…`, `CellSummaryTests`, `CountTextTests` | `test_auto_fill_button_preserves_existing_plan` | #89, #90 | #1, #41, #104 |
 | REQ-10 | Plan ansehen (AK 3 zur Abschlussversion an REQ-11 angepasst) | ✅ | `views.plan`, `plan_context` | `Req10PlanViewTests` | `WorkflowTests.test_full_workflow…`, `WeekNavigationTests` | `test_week_controls_match_height_and_navigate` | – | #1, #76 |
 | REQ-11 | Plan manuell korrigieren (inkl. E-01, UC-06) | ✅ | `views.correct_assignment`, `corrections.correct_plan`, `autofill` | `Req11CorrectionTests` | `ManualCorrectionTests`, `CorrectionChangesTests`, `CorrectionMessagesTests`, `CorrectionStateTests` | `test_planner_can_remove_position_after_preview` | #2 | #41, #42 (DEF-01) |
 | REQ-12 | → überführt in RB-01 | – | – | – | – | – | – | – |
@@ -40,8 +40,10 @@ Legende: ✅ umgesetzt und getestet · ⚪ Backlog (nicht umgesetzt) · Issue = 
 | REQ-25 | Benachrichtigung bei Planänderungen | ⚪ Backlog | – | – | – | – | #34 | – |
 | REQ-26 | Kalenderexport (neu, FB-21, FB-25) | ⚪ Backlog | – | – | – | – | #53 | – |
 
-**Offen bis P7 (E-05):** DEF-05 Monatsauswahl in Safari (#88), DEF-06 „1 Positionen“ (#89) und K7 Kachel
-„Unbesetzt“ führt zur Liste (#90). PR-Nummern und Tests werden nach dem Merge ergänzt.
+**Umgesetzt vor P7 (E-05):** DEF-05 Monatsauswahl in Safari (#88) mit PR #101 (`views.month_navigation`;
+Unit `MonthNavigationTests`, Akzeptanz `MonthSelectionTests`, UI `test_month_selection_and_navigation`),
+DEF-06 „1 Positionen“ (#89) und K7 Kachel „Unbesetzt“ führt zur Liste (#90) mit PR #104
+(`CountTextTests`, `OneUnfilledPositionTests`, `test_unfilled_tile_links_to_all_weeks_before_plan_table`).
 
 **Nicht umgesetzt:** REQ-13, REQ-23 und REQ-24 waren für Sprint 2 bzw. 3 geplant und wurden zugunsten von
 Qualität und Nutzertests zurückgestellt (Anforderungsdokument, Abschnitt 6; Management-Bericht).
@@ -54,7 +56,7 @@ Qualität und Nutzertests zurückgestellt (Anforderungsdokument, Abschnitt 6; Ma
 | QR-02 | Mobile Nutzung ab 360 px | ✅ erfüllt | UI `test_mobile_360_and_keyboard_login`, `test_mobile_save_submit…`; Nutzertest M1 auf dem iPhone |
 | QR-03 | Zugriffsschutz (HTTP 403/404, auch fremder Betrieb) | ✅ erfüllt | `Qr03Qr04PrivacyTests`, `WorkflowTests`, `CompanyIsolationTests`, UI `test_employee_privacy_returns_403` |
 | QR-04 | Keine Pflichtgründe für Sperrzeiten | ✅ erfüllt | `Qr03Qr04PrivacyTests`; Datenmodell ohne Begründungsfeld |
-| QR-05 | 10 Slots in ≤ 5 min | ❌ nicht erfüllt | Nutzertest P5: 2 von 3, P6: 1 von 3 (`docs/testing/nutzertests/ergebnisse_p6.md`) |
+| QR-05 | 10 Slots in ≤ 5 min | ❌ nicht erfüllt | Nutzertest P5: 2 von 3, P6: 1 von 3 (`docs/testing/nutzertests/ergebnisse_p6.md`); Ursache DEF-05 mit #101 behoben, Neumessung steht aus |
 | QR-06 | Monatsplan in ≤ 30 min | ◐ teilweise | Nutzertest P5: 1 von 3, P6: 2 von 3 (`ergebnisse_p6.md`) |
 | QR-07 | UI-Tests in GitHub Actions | ✅ erfüllt | Workflow `tests.yml`, Browser-Tests in `tests/ui/` |
 
