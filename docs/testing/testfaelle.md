@@ -1,10 +1,10 @@
 # Testfallkatalog ShiftPlanner
 
-Verantwortlich: Anil Duth (Qualitätssicherung); ab 23.11.2026 vertretungsweise Muhammed Asif Shahul Hameed · Stand: 03.12.2026 · Version 1.4 (Tests aus PR #76, #81/#82, #83, #84 ergänzt) · Grundlage: `testkonzept.md`
+Verantwortlich: Anil Duth (Qualitätssicherung); ab 23.11.2026 vertretungsweise Muhammed Asif Shahul Hameed · Stand: 15.12.2026 · Version 1.5 (Tests aus PR #101 und #104 zu DEF-05, DEF-06 und K7 ergänzt; Abschnitt 5 mit Durchführung P5/P6) · Vorgängerversion 1.4 vom 03.12.2026 · Grundlage: `testkonzept.md`
 
 Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick in den Code verstehen und wiederholen können: geprüfte Anforderung, Eingabe, erwartetes Ergebnis (Testorakel) und das Verfahren, mit dem er abgeleitet wurde. Die Vorbedingungen und Testdaten sind je Gruppe einmal angegeben, weil alle Testfälle einer Gruppe denselben Ausgangszustand verwenden. Die Ergebnisse der einzelnen Läufe (bestanden/fehlgeschlagen, Datum, CI-Lauf) stehen nicht hier, sondern im jeweiligen Testbericht (`teststand_*.md`), der über die Testfall-ID auf diesen Katalog verweist.
 
-**Aufbau der IDs:** `TC-U` Unit-Test · `TC-K` Komponententest · `TC-A` automatisierter Akzeptanztest · `TC-UI` Oberflächentest im Browser · `TC-M` manueller Akzeptanztest mit Nutzenden. Die Testfälle TC-U-07 bis TC-U-20 und alle TC-A wurden für P5 ergänzt, TC-U-21 bis TC-U-125 nach dem Feedback zu P5 (zu wenige Unit-Tests) für P6; die Tests mit Nutzenden (TC-M) laufen ab P5 und vollständig zu P6.
+**Aufbau der IDs:** `TC-U` Unit-Test · `TC-K` Komponententest · `TC-A` automatisierter Akzeptanztest · `TC-UI` Oberflächentest im Browser · `TC-M` manueller Akzeptanztest mit Nutzenden. Die Testfälle TC-U-07 bis TC-U-20 und alle TC-A wurden für P5 ergänzt, TC-U-21 bis TC-U-125 nach dem Feedback zu P5 (zu wenige Unit-Tests) für P6, TC-U-126 bis TC-U-128, TC-A-D5-1, TC-A-D6-1, TC-A-D6-2, TC-A-K7-1, TC-UI-14 und TC-UI-15 für P7 (Behebung DEF-05, DEF-06, K7); die Tests mit Nutzenden (TC-M) liefen in P5 und P6.
 
 **Abkürzungen der Verfahren:** ÄK = Äquivalenzklassen · GW = Grenzwertanalyse · ET = Entscheidungstabelle · ZB = zustandsbasiert · AB = Ablauf/Anwendungsfall · NF = nichtfunktionale Messung · SI = Sicherheit/Zugriffsschutz
 
@@ -12,16 +12,16 @@ Dieser Katalog beschreibt jeden Testfall so, dass Außenstehende ihn ohne Blick 
 
 ## Übersicht
 
-| Stufe | Automatisiert | Geplant bis P6 | Ort |
-|---|---|---|---|
-| Unit (TC-U) | 125 | – | `apps/planning/tests.py` (6), `tests/unit/` (119) |
-| Komponente (TC-K) | 118 | – | `apps/planning/tests.py` (104), `apps/planning/test_companies.py` (14) |
-| Akzeptanz automatisiert (TC-A) | 48 | – | `tests/acceptance/test_akzeptanz.py` (43), `tests/acceptance/test_next_steps.py` (5) |
-| Oberfläche (TC-UI) | 13 | – | `tests/ui/test_browser.py` (11), `tests/ui/test_week_navigation.py` (2) |
-| Akzeptanz mit Nutzenden (TC-M) | – | 4 Aufgaben × 6 Personen (P6) | `docs/testing/nutzertests/` |
-| **Summe automatisiert** | **304** | | |
+| Stufe | Automatisiert | Ort |
+|---|---|---|
+| Unit (TC-U) | 128 | `apps/planning/tests.py` (6), `tests/unit/` (122) |
+| Komponente (TC-K) | 118 | `apps/planning/tests.py` (104), `apps/planning/test_companies.py` (14) |
+| Akzeptanz automatisiert (TC-A) | 52 | `tests/acceptance/test_akzeptanz.py` (44), `test_next_steps.py` (5), `test_pluralization.py` (2), `test_month_selection.py` (1) |
+| Oberfläche (TC-UI) | 15 | `tests/ui/test_browser.py` (12), `test_week_navigation.py` (2), `test_month_navigation.py` (1) |
+| Akzeptanz mit Nutzenden (TC-M) | – | 5 Aufgaben, P5 und P6 mit je sechs Personen; `docs/testing/nutzertests/` |
+| **Summe automatisiert** | **313** | |
 
-Seit P6 ist die Unit-Ebene die zahlenmäßig größte Teststufe (Testpyramide, `testkonzept.md` Abschnitt 2): 125 Unit-Tests gegenüber 118 Komponenten-, 48 Akzeptanz- und 13 Oberflächentests.
+Die Unit-Ebene ist seit P6 die zahlenmäßig größte Teststufe (Testpyramide, `testkonzept.md` Abschnitt 2): 128 Unit-Tests gegenüber 118 Komponenten-, 52 Akzeptanz- und 15 Oberflächentests.
 
 ## Rückverfolgbarkeit Anforderung → Testfälle
 
@@ -35,19 +35,21 @@ Seit P6 ist die Unit-Ebene die zahlenmäßig größte Teststufe (Testpyramide, `
 | REQ-06 Verfügbarkeit mit Priorität | TC-K-06, TC-K-07, TC-UI-02, TC-A-06-1 bis -3 |
 | REQ-07 Entwurf, Abgabe, Sperre | TC-K-06, TC-K-22, TC-K-23, TC-K-26, TC-UI-02, TC-A-07-1 bis -3 |
 | REQ-08 Plan automatisch erzeugen | TC-U-06, TC-U-13, TC-U-16 bis TC-U-19, TC-K-10 bis TC-K-15, TC-K-32 bis TC-K-37, TC-UI-02, TC-UI-04, TC-A-08-1 bis -4 |
-| REQ-09 Unbesetzte Schichten | TC-K-14, TC-K-33, TC-UI-02, TC-A-09-1, -2 |
+| REQ-09 Unbesetzte Schichten (inkl. K7, DEF-06) | TC-K-14, TC-K-33, TC-UI-02, TC-UI-15, TC-A-09-1, -2, TC-A-K7-1, TC-A-D6-1, TC-A-D6-2 |
 | REQ-10 Plan nur lesend | TC-K-14, TC-A-10-1 bis -3 |
 | REQ-11 Plan manuell korrigieren | TC-K-47 bis TC-K-62, TC-UI-03, TC-UI-05, TC-A-11-1 bis -3 |
 | REQ-14 Urlaub | TC-K-18, TC-K-36, TC-A-14-1 |
 | REQ-15 Plan veröffentlichen | TC-K-101 bis TC-K-103, TC-K-63 bis TC-K-79, TC-UI-06, TC-A-15-1a, -1b |
 | REQ-22 Öffnungstage | TC-K-43 bis TC-K-46, TC-A-22-1 |
 | QR-01 Laufzeit ≤ 10 s | TC-K-38, TC-A-QR01-1 |
-| QR-02 Mobil ab 360 px | TC-UI-02, TC-UI-06, TC-UI-07 |
+| QR-02 Mobil ab 360 px | TC-UI-02, TC-UI-06, TC-UI-07, TC-UI-14, TC-UI-15 |
+| REQ-04/REQ-06 Monatsauswahl (DEF-05) | TC-U-126 bis TC-U-128, TC-A-D5-1, TC-UI-14 |
 | QR-03 Zugriffsschutz 403 (inkl. AK 2 fremder Betrieb) | TC-K-88 bis TC-K-91, TC-K-94, TC-K-96, TC-UI-09, TC-K-03, TC-K-04, TC-K-05, TC-K-21, TC-K-31, TC-K-46, TC-K-53, TC-K-61, TC-K-66, TC-K-67, TC-UI-08, TC-A-QR03-1, -3 |
 | QR-04 Keine Pflichtgründe | TC-A-QR04-1, -2; Inspektion Datenmodell |
 | QR-05, QR-06 Bearbeitungszeiten | TC-M-01 bis TC-M-05, TC-UI-10 (10 Eingaben möglich) |
-| QR-07 UI-Tests in CI | TC-UI-01 bis TC-UI-08 |
+| QR-07 UI-Tests in CI | TC-UI-01 bis TC-UI-15 |
 | RB-01 ArbZG | TC-U-01 bis TC-U-04, TC-U-07 bis TC-U-12, TC-K-39 bis TC-K-41, TC-K-50, TC-K-56 |
+| RB-02 DSGVO (Zugriffsschutz, Datenminimierung) | TC-K-03, TC-K-63, TC-K-64, TC-K-86, TC-UI-06, TC-UI-08, TC-A-QR03-1 bis -3, TC-A-QR04-1, -2 |
 | RB-03 Feiertage SH | TC-U-05, TC-U-14, TC-U-15, TC-U-20, TC-K-42 |
 
 ---
@@ -199,6 +201,16 @@ Nach dem Feedback zu P5 hat jede öffentliche Methode aus `rules.py`, `services.
 | TC-U-123 | Beim Bearbeiten zählt der eigene Datensatz nicht als Dublette. | REQ-03 | ÄK | `test_timetable_and_state.py` · `UniqueNameTests` |
 | TC-U-124 | Nur Konten der Gruppe „Planung“ gelten als Planung. | QR-03 | ÄK | `test_timetable_and_state.py` · `PlannerRoleTests` |
 | TC-U-125 | Ohne Demodatum gilt das lokale Datum der Zeitzone. | QR-03 | ÄK | `test_timetable_and_state.py` · `PlannerRoleTests` |
+
+### 1.4 Ergänzt für P7: Monatsauswahl (DEF-05, PR #101; `tests/unit/test_month_navigation.py`, Klasse `MonthNavigationTests`)
+
+Geprüft wird die Hilfsfunktion `views.month_navigation(month)`, die seit PR #101 die browserabhängige Eingabe `<input type="month">` durch eine Auswahlliste mit Vor- und Zurück-Links ersetzt. Eingabe ist jeweils der erste Tag eines Monats; die Funktion liefert ein Wörterbuch mit `month_options`, `previous_month` und `next_month`. Ohne Datenbank.
+
+| ID | Testfall | Eingabe | Erwartetes Ergebnis (Orakel) | Anf. | Verf. | Umsetzung |
+|---|---|---|---|---|---|---|
+| TC-U-126 | Die Auswahlliste umfasst den erlaubten Zeitraum. | `date(2026, 11, 1)` | 972 Einträge (81 Jahre × 12); erster `('2020-01', 'Januar 2020')`, letzter `('2100-12', 'Dezember 2100')` | DEF-05, REQ-04 | GW | `test_month_options_cover_allowed_range` |
+| TC-U-127 | An den Rändern gibt es keinen Monat außerhalb des Bereichs. | `date(2020, 1, 1)` bzw. `date(2100, 12, 1)` | `previous_month` bzw. `next_month` ist `None` | DEF-05 | GW | `test_boundaries_do_not_offer_out_of_range_months` |
+| TC-U-128 | Das Blättern überschreitet den Jahreswechsel richtig. | `date(2027, 1, 1)` | `previous_month = '2026-12'`, `next_month = '2027-02'` | DEF-05 | GW | `test_navigation_crosses_year_boundary` |
 
 ---
 
@@ -468,6 +480,17 @@ Abgedeckt sind alle 37 Akzeptanzkriterien der umgesetzten Anforderungen REQ-01 b
 | TC-A-K2-4 | K2 (#51): ohne Plan kein Sprung zum Veröffentlichen | ein Monat ohne Plan | die Planerin die Startseite öffnet | zeigt Schritt 3 „Ausstehend“, der nächste Schritt ist „Schichtplan erzeugen“ | `test_no_plan_does_not_send_planner_to_publication` |
 | TC-A-K3-1 | K3 (#52): Hinweis zur Mindestqualifikation | das Bedarfsformular | die Planerin es öffnet | erklärt ein Hinweis Gesamtzahl und Mix am Beispiel „davon mindestens 1 mit Kassenqualifikation“ | `test_demand_explains_minimum_qualification` |
 
+### 3.2 Ergänzt für P7: Behebung der Befunde aus dem Nutzertest P6 (PO-Entscheidung E-05; PR #101 und #104)
+
+**Vorbedingung:** Demobetrieb aus `seed_demo`; für TC-A-D6-2 und TC-A-K7-1 Datum 29.10.2026 und ein erzeugter Novemberplan, in dem alle unbesetzten Positionen bis auf genau eine gelöscht werden. Grundlage sind DEF-05 (#88), DEF-06 (#89) und K7 (#90) aus `nutzertests/ergebnisse_p6.md`. Jeder dieser Tests ist zugleich Regressionstest für den jeweiligen Defekt (Testkonzept, Abschnitt 8).
+
+| ID | Kriterium | Gegeben | Wenn | Dann (Orakel) | Umsetzung |
+|---|---|---|---|---|---|
+| TC-A-D5-1 | DEF-05 (#88): Monatsauswahl ohne `type="month"` | Planerin Nora bzw. Mitarbeiterin Lea angemeldet | sie `/bedarf/?month=2026-11` bzw. `/mein-schichtplan/?month=2026-11` öffnet | HTTP 200; kein `type="month"` im HTML; Option „November 2026“ ist ausgewählt; Links auf `?month=2026-10` und `?month=2026-12` vorhanden | `test_month_selection.py` · `MonthSelectionTests.test_month_selection_for_planner_and_employee` |
+| TC-A-D6-1 | DEF-06 (#89): Singular und Plural in allen Vorlagen | die Vorlagen `plan`, `unfilled`, `generate`, `dashboard`, `publish` | sie mit Anzahl 0, 1 und 2 gerendert werden | bei 1 „1 Position“, „ist“, „bleibt“, „1 Schicht“; bei 0 und 2 „Positionen“, „sind“, „bleiben“, „Schichten“ | `test_pluralization.py` · `CountTextTests.test_position_and_shift_counts_for_zero_one_and_two` (Äquivalenzklassen 0 / 1 / > 1) |
+| TC-A-D6-2 | DEF-06 (#89): genau eine unbesetzte Position im Ablauf | ein Plan mit genau einer unbesetzten Position | Nora Plan, Liste der Unbesetzten und Veröffentlichung öffnet | „1 Position“, „1 Position ist unbesetzt.“, „1 Position bleibt unbesetzt.“; nirgends „1 Positionen“ | `test_pluralization.py` · `OneUnfilledPositionTests.test_single_unfilled_position_on_plan_list_and_publication` |
+| TC-A-K7-1 | K7 (#90): Unbesetzte oben erreichbar, auch aus anderen Wochen | ein Plan, dessen einzige unbesetzte Position nach dem 09.11. liegt | Nora den Plan in KW 45 öffnet | Kachel „Unbesetzt“ steht im HTML vor der Plantabelle und verlinkt auf `/plan/unbesetzt/?month=2026-11`; Hinweis „Die Liste zeigt alle Wochen.“; die Liste enthält das Datum der Position; ohne unbesetzte Positionen entfällt der Hinweis | `test_akzeptanz.py` · `test_unfilled_tile_links_to_all_weeks_before_plan_table` |
+
 ---
 
 ## 4 Oberflächentests im Browser (TC-UI)
@@ -489,12 +512,14 @@ Abgedeckt sind alle 37 Akzeptanzkriterien der umgesetzten Anforderungen REQ-01 b
 | TC-UI-11 | Wochensteuerung einheitlich hoch und blätterbar (K1, PR #76) | K1 (#50), QR-02 | Nora öffnet „Personalbedarf“ bei 1440 px und 360 px, vergleicht die Höhen, klickt „Nächste Woche“ | Auswahlliste, „Anzeigen“, „Vorherige Woche“, „Aktuelle Woche“, „Nächste Woche“ gleich hoch; Woche wechselt von KW 43 auf KW 44 | AB | `test_browser.py` · `test_week_controls_match_height_and_navigate` |
 | TC-UI-12 | Wochenwechsel warnt vor ungespeicherten Eingaben (K1, PR #81/#82) | K1 (#50) | Bedarf November KW 45: ein Feld auf 2 ändern, KW 46 wählen, Dialog abbrechen; erneut wählen, Dialog bestätigen | nach Abbruch bleibt KW 45 mit Wert 2; nach Bestätigung lädt KW 46 ohne Klick auf „Anzeigen“ | ZB | `test_week_navigation.py` · `test_change_week_warns_about_unsaved_data` |
 | TC-UI-13 | Wochenauswahl ohne JavaScript | K1 (#50), Barrierefreiheit | JavaScript aus; KW 46 wählen, „Anzeigen“ klicken | Seite lädt KW 46 | ÄK | `test_week_navigation.py` · `test_select_and_submit_without_javascript` |
+| TC-UI-14 | Monat auswählen und blättern bei 360 px (DEF-05, PR #101) | DEF-05 (#88), QR-02 | Nora, 360 × 800 px: `/bedarf/?month=2026-12`, „Planungsmonat“ auf Januar 2027, „Anzeigen“; dann „Vorheriger Monat“, „Nächster Monat“ | Auswahl zeigt nacheinander 2027-01, 2026-12, 2027-01 | AB, GW (Jahreswechsel) | `test_month_navigation.py` · `test_month_selection_and_navigation` |
+| TC-UI-15 | Kachel „Unbesetzt“ mobil erreichbar (K7, PR #104) | K7 (#90), REQ-09, QR-02 | Plan mit genau einer unbesetzten Position nach dem 09.11.; Nora öffnet KW 45, dann 360 px, Klick auf die Kachel | Kachel „Unbesetzte Positionen anzeigen: 1“ ohne Scrollen sichtbar, Hinweis „Die Liste zeigt alle Wochen.“, kein horizontaler Überlauf; Liste „Unbesetzte Schichten“ enthält das Datum | AB | `test_browser.py` · `test_unfilled_tile_reaches_list_on_mobile` |
 
 ---
 
-## 5 Akzeptanztests mit Nutzenden (TC-M, geplant)
+## 5 Akzeptanztests mit Nutzenden (TC-M)
 
-**Vorbedingung:** Online-Demo https://shiftplanner-demo-93eu.onrender.com mit eigens angelegten Testkonten; je zwei Planerinnen/Planer und zwei Mitarbeitende aus den bisherigen Feedbackbetrieben (Netto, Deichmann); Bearbeitung ohne Hilfestellung; Zeit und Probleme werden protokolliert. Umsetzung des Feedbacks aus P4 („Aufgaben auf der Website stellen“).
+**Vorbedingung:** Online-Demo https://shiftplanner-demo-93eu.onrender.com mit eigens angelegten Testkonten; je eine Planungsperson und eine/n Mitarbeitende/n aus drei Betrieben (Deichmann, Netto, ein Dienstleistungsbetrieb), also sechs Personen (ursprünglich geplant: je zwei aus Netto und Deichmann); Bearbeitung ohne Hilfestellung; Zeit und Probleme werden protokolliert. Umsetzung des Feedbacks aus P4 („Aufgaben auf der Website stellen“).
 
 | ID | Aufgabe | Rolle | Anf. | Erfolgskriterium (Orakel) |
 |---|---|---|---|---|
@@ -504,4 +529,4 @@ Abgedeckt sind alle 37 Akzeptanzkriterien der umgesetzten Anforderungen REQ-01 b
 | TC-M-04 | Plan erzeugen, eine unbesetzte Schicht finden und manuell besetzen | Planung | REQ-08, REQ-09, REQ-11 | Plan erzeugt, Korrektur bestätigt |
 | TC-M-05 | Plan veröffentlichen | Planung | REQ-15, QR-06 | Veröffentlichung erfolgreich; gesamter Monatsablauf (TC-M-03 bis -05) in ≤ 30 min |
 
-Aufgabenblatt, Protokollvorlage und Ergebnisse folgen in Schritt 5.
+Durchgeführt in P5 (20.–23.11.2026, M2 wiederholt am 03.12.2026) und P6 (05.–07.12.2026) mit denselben sechs Personen aus drei Betrieben. Testplan: `nutzertests/testplan_nutzertests.md`; Aufgabenblätter: `nutzertests/aufgaben_planung.md`, `nutzertests/aufgaben_mitarbeitende.md`; Auswertungsvorlage: `nutzertests/auswertung_vorlage.md`; Ergebnisse: `nutzertests/ergebnisse_p5.md`, `nutzertests/ergebnisse_p6.md`; Zusammenfassung in `teststand_p6.md` Abschnitt 5 und `teststand_p7.md` Abschnitt 5. In P6 kam als Aufgabe P4 der Praxistest (K6) hinzu.
