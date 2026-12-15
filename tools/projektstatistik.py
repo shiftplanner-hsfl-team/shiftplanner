@@ -31,6 +31,7 @@ ALIASES = {
     'AnilD-00': 'Anil',
     'Anil Duth': 'Anil',
     'mahdifazeli46-ux': 'Mahdi',
+    'Mahdi Fazeli': 'Mahdi',
     'Claude': 'Claude (KI, über Asifs Konto)',
 }
 PERSONS = ['Asif', 'Bennet', 'Anil', 'Mahdi', 'Claude (KI, über Asifs Konto)']
