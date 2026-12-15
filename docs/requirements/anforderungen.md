@@ -1438,8 +1438,8 @@ Lücke sichtbar machen.</td>
 </tr>
 <tr class="odd">
 <td><strong>Stand (16.12.)</strong></td>
-<td>Umgesetzt und getestet (MVP, PR #1); Bedienverbesserung K7 aus dem
-Nutzertest P6 (#90).</td>
+<td>Umgesetzt und getestet (MVP, PR #1); Bedienverbesserung K7 und
+Korrektur DEF-06 aus dem Nutzertest P6 (PR #104).</td>
 </tr>
 </tbody>
 </table>
@@ -2809,9 +2809,9 @@ geführt hat (Feedback, abgeleitete Anforderung).
 | Mitarbeiter (FB-21)                        | Schichten in den Kalender übernehmen                                                             | REQ-26 Kalenderexport neu (Could, \#53, E-04)                                                                                                   |
 | Mitarbeitende (FB-17, FB-19, FB-21)        | Aufgabe M2 aus der Erinnerung beantwortet, nicht auswertbar                                      | Wiederholung am 03.12. in der App: TC-M-02 bestanden (3 von 3), keine Änderung nötig                                                            |
 | Planer und Mitarbeitende (FB-22 bis FB-27) | QR-06 2 von 3, SEQ-Median 6, UMUX-LITE Ø 6,7 bzw. 6,2; QR-05 1 von 3                             | Wirkung von K1–K3 belegt; QR-05 bleibt nicht erfüllt (Abschnitt 11)                                                                             |
-| Planer und Mitarbeiter (FB-26, FB-27)      | Monatsauswahl in Safari nur als Textfeld                                                         | DEF-05 vor P7 beheben (#88, E-05)                                                                                                               |
-| Planer (FB-22, FB-24, FB-26)               | Kachel zeigt „1 Positionen“                                                                      | DEF-06 vor P7 beheben (#89, E-05)                                                                                                               |
-| Planer (FB-24)                             | Unbesetzte Schicht erst nach Wochenwechsel oder Scrollen sichtbar                                | K7: Kachel „Unbesetzt“ führt direkt zur Liste, vor P7 (#90, E-05)                                                                               |
+| Planer und Mitarbeiter (FB-26, FB-27)      | Monatsauswahl in Safari nur als Textfeld                                                         | DEF-05 behoben mit PR \#101 (#88, E-05)                                                                                                         |
+| Planer (FB-22, FB-24, FB-26)               | Kachel zeigt „1 Positionen“                                                                      | DEF-06 behoben mit PR \#104 (#89, E-05)                                                                                                         |
+| Planer (FB-24)                             | Unbesetzte Schicht erst nach Wochenwechsel oder Scrollen sichtbar                                | K7: Kachel „Unbesetzt“ führt direkt zur Liste, umgesetzt mit PR \#104 (#90, E-05)                                                               |
 | Planer (FB-26)                             | Mix für jeden Tag einzeln umständlich; Zulässigkeit bei der Korrektur ausprobieren               | K8 (#91) und K9 (#92) in den Backlog (E-05)                                                                                                     |
 | Planer (FB-24)                             | Individuelle Schichtzeiten je Tag                                                                | K10 (#93) in den Backlog; Vorlagen mit beliebigen Zeiten sind bereits möglich (REQ-03)                                                          |
 | Mitarbeiter (FB-25)                        | Kalenderexport (zweite Nennung)                                                                  | REQ-26 bestätigt (E-05)                                                                                                                         |
@@ -2858,7 +2858,7 @@ Wochenplan unverändert veröffentlichen, zwei mit kleinen Änderungen.
 
 - **Z2 teilweise:** Die Eingabe ist mobil möglich und wird als leicht
   bewertet (SEQ 6–7), die Zielzeit von QR-05 wird jedoch verfehlt; die
-  belegte Ursache DEF-05 wird vor P7 behoben (#88), REQ-23
+  belegte Ursache DEF-05 wurde vor P7 behoben (PR \#101), REQ-23
   (Wochenmuster) würde den Aufwand weiter senken.
 
 - **Z3 teilweise:** Prioritäten werden deterministisch berücksichtigt

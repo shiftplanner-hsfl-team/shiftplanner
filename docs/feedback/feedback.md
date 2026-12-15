@@ -1,6 +1,6 @@
 # Feedback-Dokumentation ShiftPlanner
 
-Stand: 11.12.2026 · Verantwortlich: Anforderungen (Muhammed Asif Shahul Hameed)
+Stand: 15.12.2026 · Verantwortlich: Anforderungen (Muhammed Asif Shahul Hameed)
 
 Autoren: Muhammed Asif Shahul Hameed (55 %), Anil Duth (20 %), Mahdi Fazeli (15 %), Bennet Schalow (10 %)
 
@@ -153,11 +153,11 @@ Dieselben sechs Personen lösten dieselben Aufgaben wie in Runde 4, diesmal mit 
 |---|---|---|---|---|---|
 | Alle Aufgaben ohne Hilfe gelöst (P1–P3, M1) | ja | ja | ja | 12 von 12 | Kernabläufe erneut validiert |
 | Monatsplanung P1–P3 (QR-06 ≤ 30 min) | 19 min (P5: 40) | 30 min (P5: 65) | 35 min | 2 von 3 (P5: 1 von 3) | Wirkung von K1–K3 belegt; K7–K9 adressieren die Restzeit in P2 |
-| 10 Verfügbarkeiten eintragen (QR-05 ≤ 5 min) | 10 min | 5 min | 10 min | 1 von 3 (P5: 2 von 3) | DEF-05 beheben (#88); QR-05 bleibt offen |
+| 10 Verfügbarkeiten eintragen (QR-05 ≤ 5 min) | 10 min | 5 min | 10 min | 1 von 3 (P5: 2 von 3) | DEF-05 beheben (#88, behoben mit #101); QR-05 bleibt offen |
 | SEQ Median über P1–P3, M1 | 7, 6, 7 / 7 | 6, 4, 7 / 6 | 5, 5, 7 / 6 | Median 6 (P5: 5) | – |
 | UMUX-LITE Anforderungen / einfach (Ø) | 7 / 7 · 7 / 7 | 6 / 6 · 7 / 6 | 6 / 5 · 7 / 6 | Ø 6,7 / 6,2 (P5: 5,3 / 5,5) | – |
-| „Kein Dropdown, Monat musste eingegeben werden“ (Safari) | – | – | Planer, Mitarbeiterin | 2 von 6 | DEF-05 Monatsauswahl (#88) |
-| Unbesetzte Schicht erst nach Wochenwechsel sichtbar | – | Planer | – | 1 von 3 Planern | K7 Kachel „Unbesetzt“ führt zur Liste (#90) |
+| „Kein Dropdown, Monat musste eingegeben werden“ (Safari) | – | – | Planer, Mitarbeiterin | 2 von 6 | DEF-05 Monatsauswahl (#88, behoben mit #101) |
+| Unbesetzte Schicht erst nach Wochenwechsel sichtbar | – | Planer | – | 1 von 3 Planern | K7 Kachel „Unbesetzt“ führt zur Liste (#90, umgesetzt mit #104) |
 | Mix für jeden Tag einzeln umständlich | – | – | Planer | 1 von 3 Planern | K8 Backlog (#91) |
 | Zulässige Person bei Korrektur ausprobieren | – | – | Planer | 1 von 3 Planern | K9 Backlog (#92) |
 | Individuelle Schichtzeiten gewünscht | – | Planer | – | 1 von 3 Planern | K10 Backlog (#93), Vorlagen bereits frei definierbar |
@@ -189,7 +189,7 @@ REQ-25 „Benachrichtigung bei Planänderungen“ (Could, später nach REQ-15, #
 K1–K3 werden vor P6 umgesetzt (#50, #51, #52), weil sie die Erstnutzung erleichtern und QR-06 verfehlt wurde. K4 (mehrstufiges Veröffentlichen) wird **nicht geändert**: Die Vorschau mit Bestätigung verhindert, dass ein unvollständiger oder veralteter Plan versehentlich an alle Mitarbeitenden geht (REQ-15); zwei von drei Planungspersonen fanden P3 unproblematisch. K5 wird als REQ-26 „Kalenderexport“ (Could, später, #53) aufgenommen. K6: In P6 durchläuft eine Planungsperson einen vollständigen Monat mit realitätsnahen Daten.
 
 **E-05 Konsequenzen aus dem Nutzertest P6 (08.12.2026, FB-22 bis FB-27)**
-DEF-05 (Monatsauswahl in Safari, #88), DEF-06 („1 Positionen“, #89) und K7 (Kachel „Unbesetzt“ führt direkt zur Liste, #90) werden **vor P7** umgesetzt. K8 (Mix für die ganze Woche, #91), K9 (nur geeignete Personen bei der Korrektur, #92) und K10 (abweichende Schichtzeiten je Tag, #93) kommen in den **Backlog** (Could, nach dem Projekt); K11 bestätigt REQ-26 (#53). *Begründung:* DEF-05 und DEF-06 sind echte Defekte mit geringem Aufwand, DEF-05 betrifft alle Safari-Nutzenden auf dem Mac. K7 setzt bei P2 an, der schwierigsten Aufgabe in P6, und ist klein. K8 und K9 wären Komfortfunktionen mit größerem Aufwand; der Kernablauf gelingt ohne sie (P1 und P2 von allen gelöst). In der verbleibenden Woche bis zur Abgabe hat die Behebung von Defekten Vorrang. QR-05 wird nicht nachträglich als erfüllt gewertet; mit DEF-05 wird die eindeutig belegte Ursache behoben.
+DEF-05 (Monatsauswahl in Safari, #88), DEF-06 („1 Positionen“, #89) und K7 (Kachel „Unbesetzt“ führt direkt zur Liste, #90) werden **vor P7** umgesetzt. K8 (Mix für die ganze Woche, #91), K9 (nur geeignete Personen bei der Korrektur, #92) und K10 (abweichende Schichtzeiten je Tag, #93) kommen in den **Backlog** (Could, nach dem Projekt); K11 bestätigt REQ-26 (#53). *Begründung:* DEF-05 und DEF-06 sind echte Defekte mit geringem Aufwand, DEF-05 betrifft alle Safari-Nutzenden auf dem Mac. K7 setzt bei P2 an, der schwierigsten Aufgabe in P6, und ist klein. K8 und K9 wären Komfortfunktionen mit größerem Aufwand; der Kernablauf gelingt ohne sie (P1 und P2 von allen gelöst). In der verbleibenden Woche bis zur Abgabe hat die Behebung von Defekten Vorrang. QR-05 wird nicht nachträglich als erfüllt gewertet; mit DEF-05 wird die eindeutig belegte Ursache behoben. *Umsetzung:* DEF-05 mit PR #101, DEF-06 und K7 mit PR #104 (beide am 14.12.2026 gemergt).
 
 ## 5 Rückverfolgbarkeit Feedback → Anforderung → Umsetzung → Test
 
@@ -205,9 +205,9 @@ DEF-05 (Monatsauswahl in Safari, #88), DEF-06 („1 Positionen“, #89) und K7 (
 | FB-16, FB-18 bis FB-20 | K1–K3 (#50–#52), QR-06 | #76, #81/#82, #84 | TC-K-114, TC-A-K2-1 bis TC-A-K2-4, TC-A-K3-1, TC-UI-11 bis TC-UI-13; Neumessung in P6: QR-06 2 von 3 (`ergebnisse_p6.md`) |
 | FB-21 | REQ-26 (#53) | – | Backlog |
 | FB-17, FB-19, FB-21 (Nachtrag M2) | REQ-10, REQ-15, QR-02 | – (keine Änderung nötig) | TC-M-02 bestanden; Unit-Tests TC-U-107 bis TC-U-114 (`published_timetable`) |
-| FB-26, FB-27 | DEF-05 (#88), QR-05 | geplant vor P7 | folgt mit dem PR (UI-Test Monatsauswahl) |
-| FB-22, FB-24, FB-26 (Screenshots) | DEF-06 (#89) | geplant vor P7 | folgt mit dem PR |
-| FB-24 | K7 (#90), QR-06 | geplant vor P7 | folgt mit dem PR |
+| FB-26, FB-27 | DEF-05 (#88), QR-05 | #101 | Unit `MonthNavigationTests` (3 Tests), Akzeptanz `MonthSelectionTests`, UI `test_month_selection_and_navigation`; Neumessung QR-05 steht aus |
+| FB-22, FB-24, FB-26 (Screenshots) | DEF-06 (#89) | #104 | Akzeptanz `CountTextTests`, `OneUnfilledPositionTests` |
+| FB-24 | K7 (#90), QR-06 | #104 | Akzeptanz `test_unfilled_tile_links_to_all_weeks_before_plan_table` |
 | FB-26 | K8 (#91), K9 (#92) | – | Backlog |
 | FB-24 | K10 (#93) | – | Backlog |
 | FB-21, FB-25 | REQ-26 (#53) | – | Backlog |
