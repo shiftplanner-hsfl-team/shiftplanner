@@ -1,6 +1,5 @@
 @startuml
-!pragma layout smetana
-title ER-Diagramm: 18 Tabellen der App + Django-Benutzer (Krähenfußnotation, Stand 23.11.2026)
+title ER-Diagramm: 18 Tabellen der App + Django-Benutzer (Krähenfußnotation, Stand 14.12.2026)
 
 hide circle
 skinparam linetype ortho

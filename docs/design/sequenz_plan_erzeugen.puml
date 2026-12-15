@@ -1,5 +1,5 @@
 @startuml
-title Sequenzdiagramm: Plan erzeugen (UC-04, Stand 23.11.2026)
+title Sequenzdiagramm: Plan erzeugen (UC-04, Stand 14.12.2026)
 
 actor "Chef / Planung" as chef
 participant "Browser" as browser
@@ -7,7 +7,7 @@ participant "Views\n(generate)" as views
 participant "Services\n(services.py)" as services
 participant "Regeln\n(rules.py)" as rules
 participant "Models\n(Django-ORM)" as models
-database "SQLite lokal / PostgreSQL" as db
+database "SQLite lokal / Supabase PostgreSQL" as db
 
 chef -> browser : Eingaben prüfen, Erzeugung auslösen
 browser -> views : POST /plan/erzeugen/\nmonth, optional confirm_incomplete=yes
