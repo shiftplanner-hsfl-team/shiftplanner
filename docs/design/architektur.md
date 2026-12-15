@@ -202,36 +202,38 @@ Nach Änderungen werden die Exporte visuell und über die eingebetteten
 PlantUML-Quellen geprüft. Die fachliche Freigabe und der Abschluss der Inspektion
 erfolgen durch die Moderation im Issue #58.
 
-## Verteilung (Online-Demo, seit PR #77)
+## Verteilung (Online-Demo)
 
 Das Verteilungsdiagramm `docs/design/verteilung.puml` zeigt, auf welchen Knoten die
 Software in der Online-Demo läuft. Der Browser der Nutzenden spricht per HTTPS mit
-einem Render Web Service (Region Frankfurt). Dort nimmt Gunicorn als WSGI-Server die
-Anfragen entgegen und übergibt sie an die Django-Anwendung; statische Dateien (CSS,
-JavaScript, Schriften) liefert WhiteNoise direkt aus der Anwendung aus, sodass kein
-eigener Webserver nötig ist. Die Daten liegen in einer Render-PostgreSQL-Datenbank,
-die über die Umgebungsvariable `DATABASE_URL` angebunden ist. Die gesamte Konfiguration
-steht als „Infrastructure as Code“ in `render.yaml` im Repository; Render baut bei
-einem Deploy den Branch `main`.
+einem Render Web Service (`shiftplanner-demo`, Free, Frankfurt). Dort nimmt
+Gunicorn als WSGI-Server die Anfragen entgegen und übergibt sie an die
+Django-Anwendung (`apps.planning`); statische Dateien (CSS, JavaScript, Schriften)
+liefert WhiteNoise direkt aus der Anwendung aus, sodass kein eigener Webserver nötig ist.
+Die Daten liegen in einer **Supabase-PostgreSQL-Datenbank** (Free, Frankfurt), die über
+die Umgebungsvariable `DATABASE_URL` (`psycopg`, Session Pooler IPv4) angebunden ist.
+Die Deployment-Konfiguration steht als „Infrastructure as Code“ in `render.yaml` im
+Repository; Render baut bei einem Deploy den Branch `main`, während der Wechsel auf
+Supabase im Kontext von PR #96 und Issue #105 erfolgt.
 
 Beim Start führt der Dienst nacheinander `migrate`, `seed_demo` und
-`prepare_usertests` aus und startet danach Gunicorn. Beide Befehle sind idempotent:
+`prepare_usertests` aus und startet danach Gunicorn. Diese Befehle sind idempotent:
 Sie legen fehlende Demodaten an, verändern aber keine vorhandenen Eingaben und keine
-Kennwörter. Das ist wichtig, weil der kostenlose Dienst nach Inaktivität schläft und
-bei jedem Aufwecken neu startet; laufende Tests mit Nutzenden werden dadurch nicht
-überschrieben. Der Demo-Modus (`SHIFTPLANNER_PUBLIC_DEMO=1`) ist vom Debug-Modus
-getrennt; in der Online-Demo ist `DJANGO_DEBUG=0`, Cookies werden nur über HTTPS
-gesendet, und der Proxy-Header von Render wird für die HTTPS-Erkennung ausgewertet.
+Kennwörter. Das ist wichtig, weil die kostenlose Supabase-Instanz nach 7 Tagen
+Inaktivität pausiert bzw. der Dienst nach Inaktivität neu startet; laufende Tests mit
+Nutzenden werden dadurch nicht überschrieben. Der Demo-Modus (`SHIFTPLANNER_PUBLIC_DEMO=1`)
+ist vom Debug-Modus getrennt; in der Online-Demo ist `DJANGO_DEBUG=0`, Cookies werden
+nur über HTTPS gesendet, und der Proxy-Header von Render wird für die HTTPS-Erkennung
+ausgewertet.
 
-**Begründung der Wahl:** Render bietet für Python-Webdienste und PostgreSQL einen
-kostenlosen Einstieg, liest die Konfiguration aus dem Repository und unterstützt
-dieselbe Datenbank, gegen die auch die CI testet (PostgreSQL). Dadurch entspricht die
-Testumgebung der Betriebsumgebung; der Defekt DEF-01 aus P4 hat gezeigt, dass reine
-SQLite-Tests Fehler der Produktionsdatenbank übersehen. **Grenze:** Die kostenlose
-Datenbank läuft 30 Tage nach ihrer Erstellung ab und wird nach weiteren 14 Tagen
-gelöscht; vor Ablauf muss sie erneuert oder auf einen bezahlten Tarif umgestellt
-werden. Für einen echten Betrieb wären außerdem ein bezahlter Tarif ohne Ruhezustand,
-Sicherungen und eine eigene Domain nötig.
+**Begründung des Wechsels:** Der Wechsel von Render-PostgreSQL auf Supabase PostgreSQL
+erfolgte, weil die kostenlose Render-Datenbank nach 30 Tagen abläuft und nach weiteren
+14 Tagen gelöscht wird. Dadurch bleibt die PostgreSQL-Anbindung für die Online-Demo
+erhalten, ohne dass die Datenbank regelmäßig neu aufgesetzt werden muss; gleichzeitig muss
+die `DATABASE_URL` sauber gepflegt werden und die kostenlose Supabase-Instanz pausiert
+nach 7 Tagen Inaktivität. Für einen echten Betrieb wären zudem ein bezahlter Tarif ohne
+Pausierung/Ruhezustand, Sicherungen und eine eigene Domain nötig. Lokal wird mit dem
+Django-Entwicklungsserver und SQLite gearbeitet.
 
 ## Änderungen seit P5 (Sprint zu P6)
 
