@@ -1,5 +1,4 @@
 @startuml
-!pragma layout smetana
 title ER-Diagramm: 18 Tabellen der App + Django-Benutzer (Krähenfußnotation, Stand 14.12.2026)
 
 hide circle
@@ -87,7 +86,6 @@ entity Month {
   open_weekdays : varchar(7)
   ..
   unique (company_id, date)
-  ..
 }
 
 entity MonthDay {

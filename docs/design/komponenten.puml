@@ -28,7 +28,7 @@ package "3. Fachlogik und Regeln" {
 }
 package "4. Persistenz" {
   [Models\n(models.py, Django-ORM)] as models
- database "SQLite lokal\nSupabase PostgreSQL in Demo und CI" as db
+  database "SQLite lokal\nPostgreSQL 18 in der CI\nSupabase PostgreSQL in der Demo" as db
 }
 
 browser ..> urls : HTTP-Anfrage
