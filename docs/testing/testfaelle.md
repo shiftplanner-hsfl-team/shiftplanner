@@ -422,7 +422,7 @@ Abgedeckt sind alle 37 Akzeptanzkriterien der umgesetzten Anforderungen REQ-01 b
 
 | ID | Kriterium | Gegeben | Wenn | Dann (Orakel) | Umsetzung |
 |---|---|---|---|---|---|
-| TC-A-01-1 | REQ-01 AK 1 | ein Mitarbeitender | er sich korrekt anmeldet | sieht er nur die Eingabe seiner eigenen Verfügbarkeiten (keine Planungsfunktionen) | `Req01LoginTests.test_tc_a_01_1_employee_sees_only_own_availability_input` |
+| TC-A-01-1 | REQ-01 AK 1 | ein Mitarbeitender | er sich korrekt anmeldet | sieht er nur die Funktionen für Mitarbeitende (eigene Verfügbarkeiten, veröffentlichter Plan), keine Planungsfunktionen | `Req01LoginTests.test_tc_a_01_1_employee_sees_only_own_availability_input` |
 | TC-A-01-2 | REQ-01 AK 2 | ein Chef | er sich anmeldet | sieht er Mitarbeiterverwaltung, Bedarf und Plan | `Req01LoginTests.test_tc_a_01_2_planner_sees_staff_demand_and_plan` |
 | TC-A-01-3 | REQ-01 AK 3 | ein falsches Passwort | die Anmeldung erfolgt | wird der Zugriff verweigert, ohne zu verraten, ob E-Mail oder Passwort falsch war | `Req01LoginTests.test_tc_a_01_3_failed_login_does_not_reveal_which_field_was_wrong` |
 | TC-A-02-1 | REQ-02 AK 1 | ein angemeldeter Chef | er einen Mitarbeitenden mit allen Pflichtfeldern speichert | erscheint dieser in der Liste und kann sich anmelden | `Req02EmployeeTests.test_tc_a_02_1_saved_employee_is_listed_and_can_log_in` |

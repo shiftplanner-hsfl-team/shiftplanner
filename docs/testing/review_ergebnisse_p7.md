@@ -35,8 +35,8 @@ Betrachtet werden die Pull Requests, die in `main` gemergt wurden: #86, #87, #94
 | #98 (`mvp.md`) | Bennet | Absatz „Offen bis P7 (E-05)“ veraltet; PR- und Testverweise fehlen | mittel | behoben in #110 |
 | #99 (`feedback.md`) | Bennet | DEF-05, DEF-06 und K7 stehen noch als „geplant“; PRs und Tests fehlen | mittel | behoben in #110 |
 | #100 (Projektstatistik) | Bennet | Auswertung auf Stand 08.12.; nach dem Code-Freeze neu erzeugen. Hinweis: Git-Blame misst Zeilen, nicht Arbeitsanteile | gering | Neuerzeugung am 15.12. für den Management-Bericht; Hinweis im Bericht, Abschnitt 5 aufgenommen |
-| #107 (Verteilung Supabase) | Bennet | `render.yaml` deklariert weiterhin die frühere Render-Datenbank; der Blueprint bildet nicht nur den Supabase-Teil ab | gering | **offen** |
-| #108 (Diagramme) | Bennet | Komponentendiagramm nennt „Supabase PostgreSQL in Demo und CI“; die CI nutzt aber einen eigenen `postgres:18`-Service | mittel | **offen** (Nacharbeit Mahdi vor Merge) |
+| #107 (Verteilung Supabase) | Bennet | `render.yaml` deklariert weiterhin die frühere Render-Datenbank; der Blueprint bildet nicht nur den Supabase-Teil ab | gering | **bewusst offen**: Abgabestand eingefroren, Änderung in PR #113 ungemergt geschlossen (Nachtrag 16.12.) |
+| #108 (Diagramme) | Bennet | Komponentendiagramm nennt „Supabase PostgreSQL in Demo und CI“; die CI nutzt aber einen eigenen `postgres:18`-Service | mittel | **behoben** vor dem Merge (7bc02f3), erneut freigegeben von Anil (Nachtrag 16.12.) |
 
 **Prozessabweichung:** #98 und #99 wurden am 15.12. gemergt, obwohl Bennets Befunde („Änderungen nötig“) noch nicht im selben PR behoben waren; GitHub hat das zugelassen, weil die Reviews als Kommentar und nicht als „Request changes“ abgegeben wurden und Anils Freigabe vorlag. Nach `review_richtlinie.md` Abschnitt 2 hätten die Befunde als Issue verlinkt oder vor dem Merge behoben werden müssen. Sie wurden stattdessen gesammelt im Folge-PR #110 behoben. Für künftige Projekte heißt das: Befunde, die einen Merge verhindern sollen, als „Request changes“ abgeben.
 

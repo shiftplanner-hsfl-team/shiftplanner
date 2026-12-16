@@ -43,9 +43,21 @@ Sprints sind als Milestones im Repository abgebildet (Sprint 1 bis 3), der Arbei
 | 1 | 02.11.–15.11.2026 | MVP-Erweiterungen aus Feedbackrunde 3, Coding-Standards | ABW-01, ABW-02, RB-01/RB-03, REQ-22, REQ-11, REQ-15, Coding-Standards in CI (19 von 21 Issues) | Statistik (#25) → Sprint 2; P4-Ticket (#24) erst am 23.11. geschlossen; keine Commits in KW 45 (Abschnitt 4) |
 | 2 | 16.11.–29.11.2026 | Qualität und Tests (P5), REQ-23, REQ-13 | Testkonzept, Testfallkatalog, 57 neue Tests, Abdeckungsmessung in CI, PostgreSQL in CI, Review- und Inspektionsrichtlinie, Inspektion #58, Nutzertest mit drei Betrieben (Feedback P4), DEF-01 und DEF-02 behoben, Betriebstrennung (ABW-03, #46) | **REQ-23 und REQ-13 nicht begonnen:** Qualität, Nutzertest und die vorübergehende Vertretung zweier Rollen (23.11.–02.12.) banden die Kapazität → Sprint 3 |
 | 3 | 30.11.–13.12.2026 | Verbesserungen aus dem Nutzertest (#50–#52), REQ-23, REQ-13, Nutzertest P6 | K1–K3 (#76, #82, #84); DEF-04 durch Review gefunden und behoben (#84); Unit-Tests auf 125 ausgebaut, davon 105 neu (Feedback P5, #78); Wiederholung M2 (#79); Testdaten und Testplan P6 (#80, #83); Nutzertest P6 mit drei Betrieben (FB-22 bis FB-27, #94); Verteilungsdiagramm (#86); Datenbank der Demo auf Supabase umgestellt (#96, #105); DEF-05 behoben (#101), DEF-06 und K7 umgesetzt (#104); Start- und Installationsanleitung im README (#106) | **REQ-23 und REQ-13 erneut nicht begonnen:** Der Product Owner hat Defekte und Bedienprobleme aus dem Nutzertest vorgezogen (E-05), weil sie den bereits genutzten Kernablauf betreffen. Beide Anforderungen bleiben im Backlog (Anforderungsdokument, Abschnitt 6). |
-| Abschluss | 14.12.–16.12.2026 | Code-Freeze (13.12.), Abschlussdokumente, P7, Abgabe | Letzte Codeänderungen am 12.12. fertiggestellt und nach Review am 14.12. gemergt (#101, #104, #105, #106); Abschlussdokumente aller Rollen, PR-Nummern nachgetragen (#110), Testdokumentation (#111), Diagramme aktualisiert und Design-Dokument (#107, #108; Review-Befunde vor dem Merge behoben) | Merges erst einen Tag nach dem geplanten Code-Freeze, weil Reviews am Wochenende fehlten |
+| Abschluss | 14.12.–16.12.2026 | Code-Freeze (13.12.), Abschlussdokumente, P7, Abgabe | Letzte Codeänderungen am 12.12. fertiggestellt und nach Review am 14.12. gemergt (#101, #104, #105, #106); Abschlussdokumente aller Rollen, PR-Nummern nachgetragen (#110), Testdokumentation (#111), Diagramme aktualisiert und Design-Dokument (#107, #108; Befund zu #108 behoben, zu #107 bewusst offen); 16.12.: Release v1.0-abgabe, Ruleset „Abgabe-Freeze“, PR #113 ungemergt geschlossen, interne Probebewertung gegen die Rubrik; Korrekturen in einem PR (Release v1.0.1-abgabe) | Merges erst einen Tag nach dem geplanten Code-Freeze, weil Reviews am Wochenende fehlten |
 
 **Bewertung:** Die Sprintziele für Qualität und Kundenfeedback wurden in allen Sprints erreicht, die Funktionsziele jenseits des MVP nur teilweise. Zweimal wurden REQ-13 und REQ-23 eingeplant und nicht begonnen. Wir haben unsere Kapazität neben dem übrigen Studium überschätzt und hätten die beiden Anforderungen nach Sprint 2 sofort begründet zurückstellen sollen, statt sie unverändert weiterzuschieben.
+
+**Risiken.** Risiken und Blocker haben wir in jeder Präsentation berichtet (allgemeine Checkliste). Die folgende Übersicht fasst sie für das gesamte Projekt zusammen; Probleme, die tatsächlich eingetreten sind, beschreibt Abschnitt 4 mit Lösung und Lehre.
+
+| Risiko | erkannt | Eintritt | Maßnahme | Stand zur Abgabe |
+|---|---|---|---|---|
+| R1 Infrastruktur an einem einzelnen Konto | 13.10. (bei Eintritt) | eingetreten (Oktober): GitHub-Konto gesperrt | Neue Organisation (eingerichtet von Bennet); Administration des Repositorys durch mehr als eine Person | behoben |
+| R2 Ausfall einer Rolle | 23.11. (bei Eintritt) | eingetreten (23.11.–02.12.): QS und Architektur nicht besetzt | Vertretung (Asif QS, Bennet Entwurf), Professor informiert | behoben; Lehre: Vertretung von Beginn an festlegen |
+| R3 Kapazität neben dem Studium | Sprint 1 (19 von 21 Issues) | eingetreten: REQ-13 und REQ-23 zweimal verschoben | Priorisierung durch den Product Owner (E-05), MVP und Qualität zuerst | akzeptiert; begründet im Backlog |
+| R4 Kostenlose Dienste der Online-Demo laufen ab | Review zu #77 (03.12.) | drohend: Render-Datenbank nach etwa 30 Tagen gelöscht | Datenbank zu Supabase (#96, #105); Demo bis zur Bewertung regelmäßig aufrufen, weil Supabase inaktive Projekte pausiert | überwacht bis zur Bewertung |
+| R5 Kleine, nicht repräsentative Stichprobe | P2 (FB-01 bis FB-07) | gegeben: zehn Personen aus fünf Betrieben | dieselben Personen über mehrere Runden, Messung mit SEQ und UMUX-LITE, Grenzen offen dokumentiert | akzeptiert; im Anforderungsdokument, Abschnitt 11.4 |
+| R6 Fehlerhafte Inhalte aus KI-Werkzeugen | Sprint 1 | laufendes Risiko bei jedem KI-Beitrag | Review durch eine andere Person, CI, Abgleich mit Code und Tests (Abschnitt 6) | laufend kontrolliert |
+| R7 Gesetzliche Regeln falsch umgesetzt (ArbZG) | P2 (FB-01/02/06, Feedback P2) | nicht eingetreten | Werte am Gesetzestext geprüft, Grenzwerttests (TC-U-08 bis TC-U-10), Grenzwerte an einer Stelle in `rules.py` | beherrscht |
 
 ## 3 Werkzeuge und Infrastruktur
 
@@ -119,6 +131,20 @@ Alle Zahlen stammen aus `tools/projektstatistik.py` (Ausgabe in `docs/management
 
 **Frequenz:** Die Commits verteilen sich auf neun Kalenderwochen mit deutlichen Spitzen vor den Präsentationen: KW 46 (P4 am 11.11.) mit 28 Commits, KW 48 (P5 am 25.11.) mit 14, KW 50 mit 13 und KW 51 (Abschluss, P7 am 16.12.) mit 8. In KW 45 gab es keinen einzigen Commit. Der Fortschritt war also kontinuierlich im Sinne lauffähiger Zwischenstände zu jeder Präsentation, aber nicht gleichmäßig über die Wochen verteilt.
 
+**Arbeit außerhalb der Git-Historie.** Die Historie beginnt erst am 25.10.2026; Interviews, Nutzertests und Entscheidungen erzeugen keine Commits. Die folgende Zeitleiste ergänzt deshalb die Commit-Statistik um datierte Ergebnisse, die in der Feedback-Dokumentation und den Präsentationen belegt sind. Sie zeigt zwei echte Lücken: zwischen P2 und P3 (15.–24.10.) und in KW 45.
+
+| Zeitraum | Arbeit außerhalb der Git-Historie | Nachweis |
+|---|---|---|
+| 23.09.–30.09. (KW 39–40) | Teambildung, Produktidee, Hypothesen, Rollen; erstes Repository und Board (28.09.) | P1 am 30.09. bestanden |
+| 07.10.–14.10. (KW 41–42) | Feedbackrunde 1 mit sieben Personen; Anforderungsliste mit 21 funktionalen und 7 Qualitätsanforderungen | FB-01 bis FB-07; P2 am 14.10. |
+| 15.10.–24.10. (KW 42–43) | kaum Ergebnisse; GitHub-Konto gesperrt, Neuaufbau verschoben | Abschnitt 4 |
+| 25.10.–28.10. (KW 43–44) | Neuaufbau GitHub, lauffähiger Prototyp, Feedbackrunde 2, Rahmenbedingungen und Use Cases nach dem Feedback zu P2 | FB-08 bis FB-11; P3 am 28.10. |
+| 02.11.–08.11. (KW 45) | Arbeitstermin in der Veranstaltung (04.11.); keine Commits | Abschnitt 4 |
+| 09.11.–11.11. (KW 46) | Feedbackrunde 3 zum Sprint-1-Inkrement; PO-Entscheidungen E-01 bis E-03 | FB-12 bis FB-15; P4 am 11.11. |
+| 20.11.–25.11. (KW 47–48) | aufgabenbasierter Nutzertest mit drei Betrieben; PO-Entscheidung E-04 | FB-16 bis FB-21; P5 am 25.11. |
+| 03.12.–08.12. (KW 49–50) | Wiederholung M2, Nutzertest P6 mit sechs Personen; PO-Entscheidung E-05 | FB-22 bis FB-27; P6 entfiel (09.12.) |
+| 16.12. (KW 51) | Abschlusspräsentation, Release und Code-Freeze, interne Probebewertung | P7 |
+
 **Codezuwachs:** Der Umfang wuchs von 2.413 Zeilen (KW 43, erster Prototyp) auf 16.797 Zeilen (KW 51). Ab KW 47 wuchsen vor allem Tests und Dokumentation, während der Anwendungscode nur noch von 4.183 auf 4.656 Zeilen zunahm; seit KW 49 sind die Tests größer als der Anwendungscode (KW 51: 5.652 zu 4.656 Zeilen). Der Sprung der Dokumentation in KW 50 (2.590 → 5.864 Zeilen) stammt überwiegend vom Anforderungsdokument als Markdown-Fassung.
 
 ![Abbildung 1: Codezuwachs je Kalenderwoche nach Kategorie (aus `tools/projektstatistik.py`)](codezuwachs.png) Das entspricht dem Schwerpunkt der Sprints 2 und 3 auf Qualität (Abschnitt 2) und dem Feedback zu P5, die Unit-Tests auszubauen.
@@ -129,7 +155,7 @@ Alle Zahlen stammen aus `tools/projektstatistik.py` (Ausgabe in `docs/management
 
 ### 5.3 Reviews
 
-Die Review-Kennzahlen erhebt die Qualitätssicherung vor jeder Präsentation aus GitHub (`docs/testing/review_ergebnisse_p5.md`, `_p6.md`, `_p7.md`):
+Die Review-Kennzahlen erhebt die Qualitätssicherung vor jeder Präsentation aus GitHub (`docs/testing/review_ergebnisse_p5.md`, `_p6.md`, `_p7.md`; letzte Erhebung am 15.12.2026, vor dem Merge von #107, #108 und #110–#112):
 
 | Kennzahl | bis P5 (#1–#55) | P6 (#56–#84) | P7 (#85–#110) |
 |---|---|---|---|

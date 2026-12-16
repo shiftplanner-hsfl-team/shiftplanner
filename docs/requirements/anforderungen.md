@@ -55,7 +55,7 @@ als einer Quelle beruht.
 | **ID** | **Rolle**                          | **Branche und Größe**       | **Methode**                       | **Datum**      | **Durchgeführt von** |
 |--------|------------------------------------|-----------------------------|-----------------------------------|----------------|----------------------|
 | FB-01  | Planer 1                           | Einzelhandel, 16–30 MA      | Fragebogen                        | 08.10.2026     | Anil                 |
-| FB-02  | Planer 2                           | Einzelhandel, 6–15 MA       | Interview live                    | 09.10.2026     | Asif                 |
+| FB-02  | Planer 2                           | Einzelhandel, 5–15 MA       | Interview live                    | 09.10.2026     | Asif                 |
 | FB-03  | Mitarbeiter 1                      | Gastronomie, Vollzeit       | Fragebogen                        | 09.10.2026     | Anil                 |
 | FB-04  | Mitarbeiter 2                      | Einzelhandel, Vollzeit      | Fragebogen                        | 09.10.2026     | Anil                 |
 | FB-05  | Mitarbeiter 3                      | Einzelhandel, Studierend    | Telefoninterview                  | 12.10.2026     | Asif                 |
@@ -935,8 +935,9 @@ nur berechtigte Personen Daten sehen.</td>
 <td><ul>
 <li><p><strong>Gegeben</strong> ein Mitarbeitender mit Rolle
 „Mitarbeitender“, <strong>wenn</strong> er sich korrekt anmeldet,
-<strong>dann</strong> sieht er nur die Eingabe seiner eigenen
-Verfügbarkeiten.</p></li>
+<strong>dann</strong> sieht er nur die Funktionen für Mitarbeitende
+(eigene Verfügbarkeiten und, sofern veröffentlicht, den eigenen
+Schichtplan), aber keine Planungsfunktionen.</p></li>
 <li><p><strong>Gegeben</strong> ein Nutzer mit Rolle „Chef“,
 <strong>wenn</strong> er sich anmeldet, <strong>dann</strong> sieht er
 Mitarbeiterverwaltung, Bedarf und Plan.</p></li>
@@ -1896,7 +1897,7 @@ das Ergebnis ist im Repository sichtbar.</p></li>
 </tr>
 <tr class="odd">
 <td><strong>Stand (16.12.)</strong></td>
-<td>Erfüllt: TC-UI-01 bis TC-UI-08 bei jedem Push in GitHub Actions
+<td>Erfüllt: TC-UI-01 bis TC-UI-15 bei jedem Push in GitHub Actions
 (Abschnitt 11.1).</td>
 </tr>
 </tbody>
@@ -2788,7 +2789,7 @@ geführt hat (Feedback, abgeleitete Anforderung).
 | P1-Feedback (07.10.)                       | MVP als Minimum lauffähiger Software neu schneiden                                               | MVP = REQ-01 bis REQ-10 und QR-01 bis QR-07                                                                                                     |
 | P1-Feedback (07.10.)                       | UI-Tests vernachlässigt (Stichwort „Harness“)                                                    | QR-07 automatisierte UI-Tests, Must                                                                                                             |
 | Prof. Petersen (P2, 14.10.)                | Das ArbZG ist eine Rahmenbedingung, keine Anforderung                                            | Abschnitt 4 mit RB-01 bis RB-04; REQ-12 → RB-01, Feiertage aus REQ-14 → RB-03                                                                   |
-| Prof. Petersen (P2, 14.10.)                | Gegeben-Wenn-Dann in ein Use-Case-Template überführen und mit den User Stories verbinden         | Abschnitt 5: UC-01 bis UC-05 mit Verweisen auf die Akzeptanzkriterien; Feld „Use Case“ in jeder Anforderung                                     |
+| Prof. Petersen (P2, 14.10.)                | Gegeben-Wenn-Dann in ein Use-Case-Template überführen und mit den User Stories verbinden         | Abschnitt 5: UC-01 bis UC-05 (seit Sprint 1 UC-01 bis UC-07) mit Verweisen auf die Akzeptanzkriterien; Feld „Use Case“ in jeder Anforderung                                     |
 | Prof. Petersen (P2, 14.10.)                | Getrennte Boards für Features und für Management                                                 | Produkt-Board und Management-Board in GitHub Projects (siehe Management-Dokumentation)                                                          |
 | Abgleich mit dem Prototyp (26.10.)         | Prototyp weicht bei Abgabefrist und Mitarbeiteranlage ab                                         | Abweichungen ABW-01 bis ABW-03 (Abschnitt 12); Anforderungen bleiben Soll                                                                       |
 | Planer (FB-08, FB-10)                      | Sonntags gelegentlich geöffnet                                                                   | REQ-22 neu (Sprint 1)                                                                                                                           |
@@ -2839,7 +2840,7 @@ docs/testing/nutzertests/ergebnisse_p5.md und ergebnisse_p6.md.
 | QR-04 Keine Pflichtgründe | Sperrzeit ohne Grund speicherbar       | TC-A-QR04-1, TC-A-QR04-2; Inspektion Datenmodell        | Tests grün                                                     | erfüllt                            |
 | QR-05 Eingabeaufwand      | 10 Slots in ≤ 5 min                    | Nutzertest, Aufgabe M1                                  | P5: 10 / 5 / 5 min (2 von 3); P6: 10 / 5 / 10 min (1 von 3)    | **nicht erfüllt**                  |
 | QR-06 Planungsaufwand     | Monatsplanung in ≤ 30 min              | Nutzertest, Aufgaben P1–P3                              | P5: 40 / 65 / 25 min (1 von 3); P6: 19 / 30 / 35 min (2 von 3) | **teilweise**, deutlich verbessert |
-| QR-07 UI-Tests in CI      | Browser-Tests bei jedem Push           | TC-UI-01 bis TC-UI-08, GitHub Actions                   | laufen bei jedem Push                                          | erfüllt                            |
+| QR-07 UI-Tests in CI      | Browser-Tests bei jedem Push           | TC-UI-01 bis TC-UI-15, GitHub Actions                   | laufen bei jedem Push                                          | erfüllt                            |
 
 ## **11.2 Funktionale Validierung in den Nutzertests**
 

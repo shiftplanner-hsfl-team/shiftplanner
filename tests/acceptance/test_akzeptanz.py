@@ -91,7 +91,8 @@ class AcceptanceBase(TestCase):
 class Req01LoginTests(AcceptanceBase):
     def test_tc_a_01_1_employee_sees_only_own_availability_input(self):
         """REQ-01 AK 1: Gegeben ein Mitarbeitender, wenn er sich korrekt anmeldet,
-        dann sieht er nur die Eingabe seiner eigenen Verfügbarkeiten (keine Planungsfunktionen)."""
+        dann sieht er nur die Funktionen für Mitarbeitende (eigene Verfügbarkeiten,
+        veröffentlichter Plan), keine Planungsfunktionen."""
         page = self.as_user('lea.meyer').get('/').content.decode()
         self.assertIn('/meine-verfuegbarkeiten/', page)
         for planner_link in ('/bedarf/', '/mitarbeitende/', '/plan/erzeugen/'):

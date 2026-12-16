@@ -149,7 +149,9 @@ Transaktionen kapseln Mehrfachänderungen. Zeilensperren über `select_for_updat
 wirken auf PostgreSQL; SQLite bietet diese Zeilensperren nicht. Ein Mehrbenutzer-
 Produktivbetrieb benötigt weiterhin eine gesonderte Last-/Nebenläufigkeitsprüfung.
 Es gibt keine öffentliche Registrierung,
-Passwort-Zurücksetzung oder Audit-Historie. Fachlich vollständige Arbeitszeit-
+Passwort-Zurücksetzung oder Audit-Historie. Kleine Hilfsfunktionen zur Bedarfseingabe
+(`parse_demand`, `expand_to_month`) und zur Monatsnavigation (`month_navigation`) liegen
+noch in `views.py`; bei weiterem Wachstum gehören sie in `services.py` bzw. ein eigenes Modul. Fachlich vollständige Arbeitszeit-
 und Datenschutzfreigabe sind nicht Gegenstand dieses Implementierungsnachweises.
 
 ## Veröffentlichung (REQ-15)
@@ -188,6 +190,13 @@ Klassen- und ER-Diagramm bilden seit PR #60 alle 17 App-Modellklassen bzw. die
 zeigen die aktuellen Fachmodule und Abläufe aus PR #41 und #46: bestätigte
 Erzeugung trotz offener Abgaben, Auffüllen freier Positionen, Korrektur mit Vorschau,
 Veröffentlichung mit signierter Prüfung und die getrennte Leseansicht für Mitarbeitende.
+
+Seit dem 16.12.2026 ergänzt `fachlogik.puml` den Detailentwurf: Das zweite
+Klassendiagramm zeigt die Fachlogik-Module `services`, `corrections`, `autofill`,
+`publications` und `rules` mit ihren öffentlichen Operationen (Signaturen aus dem
+Code), den Konstanten des Arbeitszeitgesetzes, der Klasse `Shift` und den
+Abhängigkeiten zu den Modellklassen. Das Klassendiagramm der Kernstruktur zeigt
+weiterhin die Daten (Attribute und Beziehungen).
 
 Die Quellen stehen in `docs/design/*.puml`, die PNGs in `docs/design/png/`.
 Die Exporte werden lokal mit PlantUML v1.2026.10 erzeugt. Komponenten-, Klassen-,
