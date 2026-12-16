@@ -87,7 +87,7 @@ DEF-05 ist die einzige eindeutig belegte Ursache für das Verfehlen von QR-05: B
 |---|---|---|
 | Statische Analyse (Ruff, Format und Regeln) | ohne Befund in jedem CI-Lauf seit P4; lokal am 15.12. „77 files already formatted“, „All checks passed!“ | `CONTRIBUTING.md`, Abschnitt 4; `pyproject.toml` |
 | Code-Reviews seit P6 (#85 bis #110) | 11 von 11 in `main` gemergten PRs von einer anderen Person freigegeben, 9 davon mit begründetem Kommentar nach Vorlage; 6 zusätzliche Reviews von Bennet mit 6 Befunden, davon 4 behoben bzw. in Behebung, 2 offen | `review_ergebnisse_p7.md` |
-| Inspektion Entwurfsdokumente | P5: 16 Befunde, alle behoben (#60, #71); P7: Konsistenz Diagramme ↔ Code geprüft (PR #107/#108, ein Befund zur Beschriftung offen) | `review_ergebnisse_p5.md`, `review_ergebnisse_p7.md` |
+| Inspektion Entwurfsdokumente | P5: 16 Befunde, alle behoben (#60, #71); P7: Konsistenz Diagramme ↔ Code geprüft (PR #107/#108; Befund zur Beschriftung vor dem Merge behoben, 7bc02f3) | `review_ergebnisse_p5.md`, `review_ergebnisse_p7.md` |
 
 ## 7 Bewertung gegen die Endekriterien (Testkonzept, Abschnitt 7)
 
@@ -107,7 +107,7 @@ DEF-05 ist die einzige eindeutig belegte Ursache für das Verfehlen von QR-05: B
 
 **Was wir anders machen würden.** Erstens hätten wir Tests mit Nutzenden früher und mit festem Protokoll begonnen; der erste Durchgang (P5) war in Aufgabe M2 nicht auswertbar, weil Antworten aus der Erinnerung gegeben wurden. Zweitens hätten die Unit-Tests von Anfang an die Basis bilden sollen, statt sie nach dem Feedback zu P5 nachzuziehen. Drittens sind die Reviews zwar seit der Richtlinie begründet, finden aber weiterhin nicht an der Codezeile statt (0 Inline-Kommentare), und die Freigaben sind ungleich verteilt (`review_ergebnisse_p7.md`).
 
-**Offene Punkte nach Projektende:** QR-05 nach der Behebung von DEF-05 mit Nutzenden erneut messen; die Befunde aus den Reviews zu #107 (veraltete Datenbank-Deklaration in `render.yaml`) und #108 (Beschriftung CI vs. Supabase im Komponentendiagramm) beheben; die Backlog-Punkte K8–K10 bei Umsetzung mit Tests absichern.
+**Offene Punkte nach Projektende:** QR-05 nach der Behebung von DEF-05 mit Nutzenden erneut messen; den Befund aus dem Review zu #107 (veraltete Datenbank-Deklaration in `render.yaml`) beheben, der bewusst nicht mehr in den Abgabestand übernommen wurde (PR #113); der Befund zu #108 ist behoben; die Backlog-Punkte K8–K10 bei Umsetzung mit Tests absichern.
 
 **Gesamtbewertung:** Alle 313 automatisierten Tests sind auf beiden Datenbanken und im Browser grün, die Abdeckung liegt bei 97,7 % der Anweisungen und 93,8 % der Zweige, alle Endekriterien des Testkonzepts sind erfüllt, und alle sechs gefundenen Defekte sind behoben bzw. begründet geschlossen. Funktional ist ShiftPlanner damit gut abgesichert; bei der Bediengeschwindigkeit (QR-05, teilweise QR-06) ist das Ziel noch nicht nachweislich erreicht.
 

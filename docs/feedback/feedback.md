@@ -1,6 +1,6 @@
 # Feedback-Dokumentation ShiftPlanner
 
-Stand: 15.12.2026 · Verantwortlich: Anforderungen (Muhammed Asif Shahul Hameed)
+Stand: 16.12.2026 · Verantwortlich: Anforderungen (Muhammed Asif Shahul Hameed)
 
 Autoren: Muhammed Asif Shahul Hameed (55 %), Anil Duth (20 %), Mahdi Fazeli (15 %), Bennet Schalow (10 %)
 
@@ -21,7 +21,7 @@ pseudonymisiert; Namen und Betriebe werden nicht genannt.
 | 4 – Nachtrag M2 | 03.12.2026 | Aufgabe M2 „eigenen Schichtplan finden“ (Wiederholung) | unmoderierter Test mit Aufgabenblatt, eigenes Konto je Person: Erfolg, Zeit, SEQ | Nachtrag zu FB-17, FB-19, FB-21 |
 | 5 – Nutzertest P6 | 03.–07.12.2026 | Monatsablauf nach den Verbesserungen K1–K3 und Praxistest mit eigenem Bedarf (K6) | unmoderierter Test mit Aufgabenblatt, eigenes Konto und eigener Monat je Person, Screenshot als Pflicht; telefonische Nachfrage am 07./08.12. | FB-22 bis FB-27 |
 
-In Runde 2 bis 5 wurden bewusst **dieselben Personen** befragt (ab Runde 4 ergänzt um einen Betrieb aus der Dienstleistung), damit sich Aussagen über
+Ab Runde 2 wurden bewusst **dieselben Personen** befragt (Planer 1 und 2 bereits seit Runde 1; ab Runde 4 ergänzt um einen Betrieb aus der Dienstleistung), damit sich Aussagen über
 die Zeit vergleichen lassen. Ausgewertet wird je Frage und Gruppe durch Auszählen
 (z. B. „2 von 2 Planern“). Widersprüche zwischen Personen werden vom Product Owner
 mit Begründung entschieden und hier festgehalten.
@@ -31,7 +31,7 @@ mit Begründung entschieden und hier festgehalten.
 | ID | Rolle | Branche und Größe | Methode | Datum | Dauer | Durchgeführt von |
 |---|---|---|---|---|---|---|
 | FB-01 | Planer 1 | Einzelhandel, 16–30 MA | Fragebogen | 08.10.2026 | 20 min | Anil |
-| FB-02 | Planer 2 | Einzelhandel, 6–15 MA | Interview live | 09.10.2026 | 20 min | Asif |
+| FB-02 | Planer 2 | Einzelhandel, 5–15 MA | Interview live | 09.10.2026 | 20 min | Asif |
 | FB-03 | Mitarbeiter 1 | Gastronomie, Vollzeit | Fragebogen | 09.10.2026 | 15 min | Anil |
 | FB-04 | Mitarbeiter 2 | Einzelhandel, Vollzeit | Fragebogen | 09.10.2026 | 10 min | Anil |
 | FB-05 | Mitarbeiter 3 | Einzelhandel, Studierend | Telefoninterview | 12.10.2026 | 10 min | Asif |
@@ -72,12 +72,12 @@ der Product Owner (Abschnitt 4). In Runde 4 waren die Antworten zur Aufgabe M2 n
 |---|---|---|---|
 | Planer (FB-01/02/06), 3 von 3 | Priorität 1–3 je Slot „sehr sinnvoll“ | REQ-06, REQ-08 (MVP) | Prototyp, PR #1 |
 | Planer (FB-01/02/06), 3 von 3 | Arbeitszeitgesetz zwingend | REQ-12 → nach Feedback P2 Rahmenbedingung RB-01 | PR #31 |
-| Planer (FB-01/02/06), 3 von 3 | Plan muss manuell korrigierbar sein | REQ-11 Must, Sprint 1 | in Arbeit (Bennet, #2) |
+| Planer (FB-01/02/06), 3 von 3 | Plan muss manuell korrigierbar sein | REQ-11 Must, Sprint 1 | PR #41, #42 (DEF-01) |
 | Planer (FB-01/02/06) | faire Rotation gewünscht | REQ-16 Fairness-Historie (später) | Backlog #7 |
 | Planer (FB-01/02/06) | Zustimmung von Geschäftsführung/Zentrale nötig | REQ-18 Genehmigung (Could), RB-04 | Backlog #9 |
 | Mitarbeitende (FB-03/04/05/07), 4 von 4 | Smartphone-Nutzung | QR-02 mobile Eingabe ab 360 px | Prototyp, UI-Test |
 | Mitarbeitende (FB-03/04/05/07), 3 von 4 | Verfügbarkeiten nur für den Chef, Datenschutz | QR-03 Zugriffsschutz, QR-04 ohne Pflichtgründe, RB-02 | Prototyp, Tests |
-| Mitarbeitende (FB-03/04/05/07) | Plan 1–2 Wochen vorher; Frist 2–4 Wochen vorher | REQ-05 Abgabefrist, REQ-15 Veröffentlichung | PR #29 (Frist) |
+| Mitarbeitende (FB-03/04/05/07) | Plan 1–2 Wochen vorher; Frist 2–4 Wochen vorher | REQ-05 Abgabefrist, REQ-15 Veröffentlichung | PR #29 (Frist), PR #41 (REQ-15) |
 | Alle (FB-01 bis FB-07) | Schichttausch und Krankmeldung fehlen | REQ-19, REQ-20 (später) | Backlog #10, #11 |
 
 ### Runde 2 – Prototyp (FB-08 bis FB-11)
@@ -193,7 +193,7 @@ DEF-05 (Monatsauswahl in Safari, #88), DEF-06 („1 Positionen“, #89) und K7 (
 
 ## 5 Rückverfolgbarkeit Feedback → Anforderung → Umsetzung → Test
 
-| Feedback | Anforderung | Pull Request | Tests (Auswahl, `apps/planning/tests.py`) |
+| Feedback | Anforderung | Pull Request | Tests (Auswahl) |
 |---|---|---|---|
 | FB-03/04/05/07, FB-08/10 | REQ-05, REQ-07 AK 2 (ABW-01) | #29 | `DeadlineTests` (8 Tests) |
 | FB-01/02/06 | REQ-02 (ABW-02) | #30 | `EmployeeManagementTests` (5 Tests) |

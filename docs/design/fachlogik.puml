@@ -1,0 +1,110 @@
+@startuml
+!pragma layout smetana
+title UML-Klassendiagramm: Detailentwurf der Fachlogik-Module (Stand 16.12.2026)
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "Planung" {
+  class services <<Modul>> {
+    -PRIORITY_COST: dict {1: 0, 2: 100, 3: 101}
+    +open_days(month: Month): list[date]
+    +set_opening(month: Month, weekdays, day, is_open)
+    +period_status(month: Month): str
+    +input_open(month: Month): bool
+    +set_deadline(month: Month, deadline: date)
+    +save_employee(data: dict, employee, company): Employee
+    +readiness(month: Month): dict
+    +match_positions(roles, candidates, priorities): dict
+    +overlaps(shift: Shift, other: Shift): bool
+    +is_eligible(shift: Shift, assigned, vacations): bool
+    +assignment_violations(plan: Plan, employee, slot): list[str]
+    +generate_plan(month: Month, allow_incomplete: bool = False): Plan
+    -build_graph(roles, candidates, priorities): dict
+    -cheapest_path(graph): dict
+    -augment(graph, previous)
+  }
+
+  class corrections <<Modul>> {
+    +correction_messages(assignment, employee, remaining): tuple
+    +correction_state(plan: Plan): str
+    +correct_plan(plan_id, assignment_id, employee_id, swap_id, expected): dict
+    -correction_changes(by_id, assignment_id, employee_id, swap_id): list
+  }
+
+  class autofill <<Modul>> {
+    +fill_unassigned(month: Month): tuple[int, int]
+    -fill_slot(rows, available, employees, qualifications, vacations, busy): list
+  }
+
+  class publications <<Modul>> {
+    -MIN_LEAD_DAYS: int = 14
+    +team_plan_visible(company): bool
+    +lead_days(month: Month): int
+    +publication_preview(month: Month): dict
+    +publish_plan(month: Month, user, expected, acknowledge: bool = False): PublishedPlan
+    +published_timetable(month: Month, rows, requested_week, employee_id): dict
+  }
+}
+
+package "Regeln (ohne Datenbank)" {
+  class rules <<Modul>> {
+    -MAX_DAILY_HOURS: int = 10
+    -MAX_WEEKLY_HOURS: int = 48
+    -MIN_REST_HOURS: int = 11
+    -BREAK_RULES: list
+    +required_break_minutes(shift: Shift): int
+    +working_hours(shift: Shift): float
+    +violations(shifts: list[Shift], candidate: Shift): list[str]
+    +is_allowed(shifts: list[Shift], candidate: Shift): bool
+    +holidays(year: int): dict[date, str]
+    +holiday_name(day: date): str
+  }
+
+  class Shift <<dataclass, frozen>> {
+    +day: date
+    +start: time
+    +end: time
+    +begins(): datetime
+    +ends(): datetime
+    +minutes(): int
+  }
+}
+
+package "Persistenz (Modellklassen)" {
+  class Month
+  class Plan
+  class Assignment
+  class PublishedPlan
+  class Employee
+}
+
+note right of services
+  generate_plan: je Slot Kandidaten über is_eligible
+  filtern, dann match_positions (Minimum-Cost-
+  Maximum-Matching); unbesetzt = Assignment
+  mit employee = NULL (REQ-08, REQ-09)
+end note
+
+note bottom of rules
+  Grenzwerte des ArbZG nur hier (Information Hiding);
+  aufrufende Module kennen nur violations/is_allowed (RB-01)
+end note
+
+corrections ..> services : overlaps
+corrections ..> rules : violations
+autofill ..> services : is_eligible, match_positions
+publications ..> services : today, dates_for_month
+services ..> rules : is_allowed, holidays
+rules +-- Shift
+
+services ..> Month
+services ..> Plan : erzeugt
+services ..> Assignment
+services ..> Employee
+corrections ..> Assignment : ändert atomar
+autofill ..> Assignment : besetzt freie
+publications ..> PublishedPlan : erzeugt Snapshot
+publications ..> Plan
+@enduml
